@@ -198,7 +198,7 @@ impl TytxEncoder {
     }
 
     fn default(&mut self, registry: &Registry, obj: &Value) -> Result<String> {
-        let (encoded, result) = raw_encode(registry, obj, false);
+        let (encoded, result) = raw_encode(registry, obj, false)?;
         if encoded {
             self.has_special = true;
             return Ok(result);
@@ -224,7 +224,7 @@ impl TytxEncoder {
 ///     JSON string. For dict/list with typed values: adds ::JS suffix.
 ///     For scalar typed values: returns value with type suffix only (no ::JS).
 fn to_json(registry: &Registry, value: &Value, force_suffix: bool) -> Result<String> {
-    let (encoded, result) = raw_encode(registry, value, force_suffix);
+    let (encoded, result) = raw_encode(registry, value, force_suffix)?;
     if encoded {
         return Ok(result);
     }
@@ -345,31 +345,31 @@ pub fn to_tytx(
 ///
 /// A registered type wins over the container check, as in the JSON serializer.
 /// Python also walks tuples; Rust values have no tuple.
-fn encode_value(registry: &Registry, value: &Value) -> Value {
+fn encode_value(registry: &Registry, value: &Value) -> Result<Value> {
     if let Some(entry) = get_type_entry(registry, value) {
         let (suffix, serializer, json_native) = entry;
-        return if *json_native {
+        return Ok(if *json_native {
             value.clone()
         } else {
-            Value::Str(format!("{}::{}", serializer(value), suffix))
-        };
+            Value::Str(format!("{}::{}", serializer(registry, value)?, suffix))
+        });
     }
     if let Value::Dict(map) = value {
-        return Value::Dict(
+        return Ok(Value::Dict(
             map.iter()
-                .map(|(k, v)| (k.clone(), encode_value(registry, v)))
-                .collect(),
-        );
+                .map(|(k, v)| Ok((k.clone(), encode_value(registry, v)?)))
+                .collect::<Result<_>>()?,
+        ));
     }
     if let Value::List(items) = value {
-        return Value::List(
+        return Ok(Value::List(
             items
                 .iter()
                 .map(|item| encode_value(registry, item))
-                .collect(),
-        );
+                .collect::<Result<_>>()?,
+        ));
     }
-    value.clone()
+    Ok(value.clone())
 }
 
 /// Encode an iterable of objects, one record at a time.
@@ -379,8 +379,12 @@ fn encode_value(registry: &Registry, value: &Value) -> Value {
 /// writer can serialize it.
 ///
 /// Python also accepts an async source and then gives an async iterator.
-/// Rust translates only the sync form.
-pub fn to_tytx_iter<'r, I>(registry: &'r Registry, records: I) -> impl Iterator<Item = Value> + 'r
+/// Rust translates only the sync form. An item is an error when the
+/// serializer fails: Python raises it while it iterates.
+pub fn to_tytx_iter<'r, I>(
+    registry: &'r Registry,
+    records: I,
+) -> impl Iterator<Item = Result<Value>> + 'r
 where
     I: IntoIterator<Item = Value>,
     I::IntoIter: 'r,

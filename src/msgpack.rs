@@ -304,7 +304,7 @@ fn default(registry: &Registry, obj: &Value) -> Result<ExtType> {
         let (suffix, serializer, _) = entry;
         return Ok(ExtType {
             code: 4,
-            data: format!("{}:{}", suffix, serializer(obj)).into_bytes(),
+            data: format!("{}:{}", suffix, serializer(registry, obj)?).into_bytes(),
         });
     }
     Err(Error::TypeError(format!(

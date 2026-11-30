@@ -128,10 +128,7 @@ fn rust_output_equals_python_output() {
         }
         // Decoders: the decoded value, compared with Python ==.
         let mut decoders: Vec<(&str, Result<Value, Error>)> = vec![
-            (
-                "iter",
-                Ok(to_tytx_iter(r, vec![value.clone()]).next().unwrap()),
-            ),
+            ("iter", to_tytx_iter(r, vec![value.clone()]).next().unwrap()),
             ("decoded_json_none", roundtrip(r, &value, None)),
             ("decoded_json", roundtrip(r, &value, Some(Transport::Json))),
             ("decoded_xml", roundtrip(r, &value, Some(Transport::Xml))),

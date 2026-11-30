@@ -63,12 +63,12 @@ fn point_registry() -> Registry {
         &mut registry,
         TypeKey::of::<Point>(),
         "PT",
-        Arc::new(|v: &Value| {
+        Arc::new(|_r: &Registry, v: &Value| {
             let Value::Custom(_, p) = v else {
                 unreachable!()
             };
             let p = p.downcast_ref::<Point>().unwrap();
-            format!("{},{}", p.x, p.y)
+            Ok(format!("{},{}", p.x, p.y))
         }),
         Arc::new(|_r: &Registry, text: &str| {
             let (x, y) = text.split_once(',').unwrap();
@@ -93,7 +93,9 @@ fn as_point(v: &Value) -> &Point {
 #[test]
 fn encodes_typed_values() {
     let registry = Registry::default();
-    let result: Vec<Value> = to_tytx_iter(&registry, vec![record()]).collect();
+    let result: Vec<Value> = to_tytx_iter(&registry, vec![record()])
+        .collect::<Result<_, _>>()
+        .unwrap();
     assert_eq!(result, vec![encoded()]);
 }
 
@@ -101,7 +103,13 @@ fn encodes_typed_values() {
 fn records_are_json_serialisable() {
     // Each output record is plain JSON: one JSONL line with json_dumps.
     let registry = Registry::default();
-    let line = json_dumps(&to_tytx_iter(&registry, vec![record()]).next().unwrap()).unwrap();
+    let line = json_dumps(
+        &to_tytx_iter(&registry, vec![record()])
+            .next()
+            .unwrap()
+            .unwrap(),
+    )
+    .unwrap();
     assert!(!line.contains(&b'\n'));
     assert_eq!(json_loads(&line).unwrap(), encoded());
 }
@@ -114,7 +122,10 @@ fn matches_to_tytx_without_marker() {
         .cast_str();
     let expected = json_loads(text.strip_suffix("::JS").unwrap()).unwrap();
     assert_eq!(
-        to_tytx_iter(&registry, vec![record()]).next().unwrap(),
+        to_tytx_iter(&registry, vec![record()])
+            .next()
+            .unwrap()
+            .unwrap(),
         expected
     );
 }
@@ -123,7 +134,9 @@ fn matches_to_tytx_without_marker() {
 fn to_tytx_iter_registered_type() {
     let registry = point_registry();
     let record = dict(&[("p", Value::custom(Point { x: 1, y: 2 }))]);
-    let result: Vec<Value> = to_tytx_iter(&registry, vec![record]).collect();
+    let result: Vec<Value> = to_tytx_iter(&registry, vec![record])
+        .collect::<Result<_, _>>()
+        .unwrap();
     assert_eq!(result, vec![dict(&[("p", s("1,2::PT"))])]);
 }
 
@@ -136,7 +149,7 @@ fn to_tytx_iter_consumes_the_source_one_record_at_a_time() {
         dict(&[("n", Value::Decimal(n.into()))])
     });
     let mut records = to_tytx_iter(&registry, source);
-    assert_eq!(records.next().unwrap(), dict(&[("n", s("0::N"))]));
+    assert_eq!(records.next().unwrap().unwrap(), dict(&[("n", s("0::N"))]));
     assert_eq!(*consumed.borrow(), vec![0]);
 }
 
@@ -227,8 +240,32 @@ fn invalid_value_with_a_valid_code_raises() {
 fn roundtrip_sync() {
     let registry = Registry::default();
     let records = vec![record(), dict(&[("id", Value::Int(2))])];
-    let result: Vec<Value> = from_tytx_iter(&registry, to_tytx_iter(&registry, records.clone()))
-        .collect::<Result<_, _>>()
-        .unwrap();
+    let result: Vec<Value> = from_tytx_iter(
+        &registry,
+        to_tytx_iter(&registry, records.clone()).map(Result::unwrap),
+    )
+    .collect::<Result<_, _>>()
+    .unwrap();
     assert_eq!(result, records);
+}
+
+#[test]
+fn to_tytx_iter_gives_the_serializer_error() {
+    // Python: the exception of the serializer goes up while it iterates.
+    let mut registry = Registry::default();
+    register_type(
+        &mut registry,
+        TypeKey::of::<Point>(),
+        "PT",
+        Arc::new(|_r: &Registry, _v: &Value| Err(Error::ValueError("no point".to_string()))),
+        Arc::new(|_r: &Registry, _text: &str| Ok(Value::Null)),
+        false,
+    )
+    .unwrap();
+    let record = dict(&[("p", Value::custom(Point { x: 1, y: 2 }))]);
+    let mut records = to_tytx_iter(&registry, vec![record]);
+    assert_eq!(
+        records.next().unwrap(),
+        Err(Error::ValueError("no point".to_string()))
+    );
 }

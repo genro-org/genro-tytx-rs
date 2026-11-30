@@ -28,7 +28,12 @@ use crate::value::{TypeKey, Value};
 pub const SUFFIX_PATTERN: &str = "[A-Z]+";
 
 /// Python `Callable[[Any], str]`: the serializer of a registry entry.
-pub type Serializer = Arc<dyn Fn(&Value) -> String + Send + Sync>;
+///
+/// The Python serializer reads the module-level registry when it needs it
+/// (genro-bag `_to_tytx_payload` encodes its rows with it), and it can raise.
+/// The Rust serializer gets the registry as its first argument and returns a
+/// Result, as the deserializer does.
+pub type Serializer = Arc<dyn Fn(&Registry, &Value) -> Result<String> + Send + Sync>;
 
 /// Python `Callable[[str], Any]`: the deserializer of a registry entry.
 ///
@@ -42,23 +47,23 @@ pub type Deserializer = Arc<dyn Fn(&Registry, &str) -> Result<Value> + Send + Sy
 // =============================================================================
 //
 // Each serializer receives the value of its own registry entry. Another
-// value is a lookup error, reported as a panic.
+// value is a TypeError: Python raises when the method of the value is missing.
 
-fn wrong_value(name: &str, v: &Value) -> ! {
-    panic!("{name} received a {} value", v.type_name())
+fn wrong_value(name: &str, v: &Value) -> Error {
+    Error::TypeError(format!("{name} received a {} value", v.type_name()))
 }
 
-fn serialize_decimal(v: &Value) -> String {
+fn serialize_decimal(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Decimal(d) => decimal_str(d),
-        other => wrong_value("serialize_decimal", other),
+        Value::Decimal(d) => Ok(decimal_str(d)),
+        other => Err(wrong_value("serialize_decimal", other)),
     }
 }
 
-fn serialize_date(v: &Value) -> String {
+fn serialize_date(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Date(d) => date_isoformat(d),
-        other => wrong_value("serialize_date", other),
+        Value::Date(d) => Ok(date_isoformat(d)),
+        other => Err(wrong_value("serialize_date", other)),
     }
 }
 
@@ -66,17 +71,17 @@ fn serialize_date(v: &Value) -> String {
 ///
 /// Microseconds are truncated to milliseconds for cross-language compatibility
 /// (JavaScript Date has millisecond precision).
-fn serialize_datetime(v: &Value) -> String {
+fn serialize_datetime(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
         // Naive datetime -> DHZ format (UTC assumption)
-        Value::NaiveDateTime(dt) => datetime_isoformat(dt, 'T', "milliseconds") + "Z",
+        Value::NaiveDateTime(dt) => Ok(datetime_isoformat(dt, 'T', "milliseconds") + "Z"),
         // Aware datetime -> convert to UTC and use milliseconds
-        Value::DateTime(utc_dt) => format!(
+        Value::DateTime(utc_dt) => Ok(format!(
             "{}+00:00",
             datetime_isoformat(&utc_dt.naive_utc(), 'T', "milliseconds")
         )
-        .replace("+00:00", "Z"),
-        other => wrong_value("serialize_datetime", other),
+        .replace("+00:00", "Z")),
+        other => Err(wrong_value("serialize_datetime", other)),
     }
 }
 
@@ -84,44 +89,44 @@ fn serialize_datetime(v: &Value) -> String {
 ///
 /// Microseconds are truncated to milliseconds for cross-language compatibility
 /// (JavaScript Date has millisecond precision).
-fn serialize_time(v: &Value) -> String {
+fn serialize_time(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Time(t) => time_isoformat(t, "milliseconds"),
-        other => wrong_value("serialize_time", other),
+        Value::Time(t) => Ok(time_isoformat(t, "milliseconds")),
+        other => Err(wrong_value("serialize_time", other)),
     }
 }
 
-fn serialize_bool(v: &Value) -> String {
+fn serialize_bool(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Bool(b) => if *b { "true" } else { "false" }.to_string(),
-        other => wrong_value("serialize_bool", other),
+        Value::Bool(b) => Ok(if *b { "true" } else { "false" }.to_string()),
+        other => Err(wrong_value("serialize_bool", other)),
     }
 }
 
-fn serialize_int(v: &Value) -> String {
+fn serialize_int(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Int(i) => i.to_string(),
-        other => wrong_value("serialize_int", other),
+        Value::Int(i) => Ok(i.to_string()),
+        other => Err(wrong_value("serialize_int", other)),
     }
 }
 
-fn serialize_float(v: &Value) -> String {
+fn serialize_float(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Float(f) => float_repr(*f),
-        other => wrong_value("serialize_float", other),
+        Value::Float(f) => Ok(float_repr(*f)),
+        other => Err(wrong_value("serialize_float", other)),
     }
 }
 
-fn serialize_none(_v: &Value) -> String {
-    String::new()
+fn serialize_none(_registry: &Registry, _v: &Value) -> Result<String> {
+    Ok(String::new())
 }
 
 /// Standard base64 (RFC 4648, padded). Text transports only: msgpack
 /// carries bytes as its native bin type and never reaches this hook.
-fn serialize_raw(v: &Value) -> String {
+fn serialize_raw(_registry: &Registry, v: &Value) -> Result<String> {
     match v {
-        Value::Bytes(b) => b64encode(b),
-        other => wrong_value("serialize_raw", other),
+        Value::Bytes(b) => Ok(b64encode(b)),
+        other => Err(wrong_value("serialize_raw", other)),
     }
 }
 
@@ -397,12 +402,12 @@ pub fn register_class<T: TytxClass>(registry: &mut Registry) -> Result<()> {
         registry,
         TypeKey::of::<T>(),
         T::tytx_suffix(),
-        Arc::new(|obj: &Value| match obj {
-            Value::Custom(_, object) => object
+        Arc::new(|_registry: &Registry, obj: &Value| match obj {
+            Value::Custom(_, object) => Ok(object
                 .downcast_ref::<T>()
                 .expect("the exact-type lookup gives an instance of the class")
-                .to_tytx(),
-            other => wrong_value("register_class serializer", other),
+                .to_tytx()),
+            other => Err(wrong_value("register_class serializer", other)),
         }),
         Arc::new(|_registry: &Registry, s: &str| Ok(Value::custom(T::from_tytx(s)?))),
         T::tytx_json_native(),

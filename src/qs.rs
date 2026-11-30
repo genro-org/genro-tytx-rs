@@ -39,7 +39,7 @@ pub fn to_qs(registry: &Registry, value: &Value) -> Result<String> {
     if let Value::Dict(map) = value {
         let mut parts = Vec::with_capacity(map.len());
         for (k, v) in map {
-            let (encoded, result) = raw_encode(registry, v, true);
+            let (encoded, result) = raw_encode(registry, v, true)?;
             if encoded {
                 parts.push(format!("{k}={result}"));
             } else {
