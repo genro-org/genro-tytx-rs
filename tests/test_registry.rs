@@ -37,9 +37,9 @@ fn point(x: i64, y: i64) -> Value {
 }
 
 fn serialize_point() -> Serializer {
-    Arc::new(|v: &Value| {
+    Arc::new(|_r: &Registry, v: &Value| {
         let p = as_custom::<Point>(v);
-        format!("{},{}", p.x, p.y)
+        Ok(format!("{},{}", p.x, p.y))
     })
 }
 
@@ -178,7 +178,7 @@ fn json_native_skips_suffix() {
         &mut registry,
         TypeKey::of::<Tag>(),
         "TG",
-        Arc::new(|v: &Value| as_custom::<Tag>(v).0.clone()),
+        Arc::new(|_r: &Registry, v: &Value| Ok(as_custom::<Tag>(v).0.clone())),
         Arc::new(|_r: &Registry, text: &str| Ok(Value::custom(Tag(text.to_string())))),
         true,
     )
@@ -231,7 +231,7 @@ fn custom_suffix_collision_raises() {
         &mut registry,
         TypeKey::of::<Other>(),
         "PT",
-        Arc::new(|_v: &Value| String::new()),
+        Arc::new(|_r: &Registry, _v: &Value| Ok(String::new())),
         Arc::new(|_r: &Registry, _t: &str| Ok(Value::custom(Other))),
         false,
     );
@@ -250,9 +250,9 @@ fn same_class_reregistration_replaces() {
         &mut registry,
         TypeKey::of::<Point>(),
         "PT",
-        Arc::new(|v: &Value| {
+        Arc::new(|_r: &Registry, v: &Value| {
             let p = as_custom::<Point>(v);
-            format!("{};{}", p.x, p.y)
+            Ok(format!("{};{}", p.x, p.y))
         }),
         Arc::new(|_r: &Registry, text: &str| {
             let (x, y) = text.split_once(';').unwrap();
@@ -392,7 +392,7 @@ fn msgpack_payload_containing_colons() {
         &mut registry,
         TypeKey::of::<Clockish>(),
         "CK",
-        Arc::new(|v: &Value| as_custom::<Clockish>(v).text.clone()),
+        Arc::new(|_r: &Registry, v: &Value| Ok(as_custom::<Clockish>(v).text.clone())),
         Arc::new(|_r: &Registry, text: &str| {
             Ok(Value::custom(Clockish {
                 text: text.to_string(),
@@ -967,5 +967,61 @@ fn suffix_need_not_be_registered() {
     assert_eq!(
         get_subtype_dict(&registry, "NOTREGISTERED"),
         subtypes(&[("Branch", TypeKey::of::<Branch>())])
+    );
+}
+
+#[test]
+fn serializer_error_goes_up_through_every_transport() {
+    // Python: the exception of a serializer goes up through to_tytx.
+    let mut registry = Registry::default();
+    register_type(
+        &mut registry,
+        TypeKey::of::<Point>(),
+        "PT",
+        Arc::new(|_r: &Registry, _v: &Value| Err(Error::ValueError("no point".to_string()))),
+        deserialize_point(),
+        false,
+    )
+    .unwrap();
+    let mut data = IndexMap::new();
+    data.insert("p".to_string(), point(1, 2));
+    let data = Value::Dict(data);
+    let expected = Err(Error::ValueError("no point".to_string()));
+    for transport in [
+        None,
+        Some(Transport::Json),
+        Some(Transport::Xml),
+        Some(Transport::Msgpack),
+    ] {
+        assert_eq!(
+            to_tytx(&registry, &data, transport, false, false, false),
+            expected
+        );
+    }
+    assert_eq!(
+        to_tytx(&registry, &data, None, false, true, false),
+        expected
+    );
+}
+
+#[test]
+fn serializer_reads_the_registry() {
+    // Python: a serializer reads the module-level registry.
+    let mut registry = Registry::default();
+    register_type(
+        &mut registry,
+        TypeKey::of::<Point>(),
+        "PT",
+        Arc::new(|r: &Registry, v: &Value| {
+            let p = as_custom::<Point>(v);
+            Ok(format!("{},{},{}", p.x, p.y, r.custom_types.len()))
+        }),
+        deserialize_point(),
+        false,
+    )
+    .unwrap();
+    assert_eq!(
+        to_tytx(&registry, &point(1, 2), None, false, false, false).unwrap(),
+        Encoded::from("1,2,1::PT")
     );
 }

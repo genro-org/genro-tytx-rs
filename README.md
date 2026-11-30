@@ -45,7 +45,7 @@ The Python module-level registry dictionaries are fields of `Registry`. There is
 
 - `to_tytx(registry, value, transport, raw, qs, force_suffix) -> Result<Encoded>`
 - `from_tytx(registry, data, transport) -> Result<Value>`
-- `to_tytx_iter(registry, records) -> impl Iterator<Item = Value>`
+- `to_tytx_iter(registry, records) -> impl Iterator<Item = Result<Value>>`
 - `from_tytx_iter(registry, records) -> impl Iterator<Item = Result<Value>>`
 - `json_dumps(data) -> Result<Vec<u8>>`, `json_loads(data) -> Result<Value>`
 - `to_xml`, `from_xml`, `to_msgpack`, `from_msgpack`, `to_qs`, `from_qs`
@@ -54,6 +54,8 @@ The Python module-level registry dictionaries are fields of `Registry`. There is
 - `register_subtype(registry, suffix, cls, name)`, `set_subtype_dict`, `get_subtype_dict`
 
 `transport` is `Option<Transport>`: `None`, `Some(Transport::Json)`, `Some(Transport::Xml)` or `Some(Transport::Msgpack)`. `Encoded` is Python `str | bytes`.
+
+A serializer is `Fn(&Registry, &Value) -> Result<String>`. A deserializer is `Fn(&Registry, &str) -> Result<Value>`. A Python hook reads the module-level registry and can raise. A Rust hook gets the registry as its first argument and returns a Result. The error of a serializer goes up through `to_tytx` for every transport, through `to_qs` and through each item of `to_tytx_iter`.
 
 A custom type is a Rust type. `TypeKey::of::<T>()` identifies it in the registry. `Value::custom(object)` wraps an instance. `register_class` takes a type that implements `TytxClass`. The trait methods map to the Python class attributes `__tytx_suffix__`, `to_tytx`, `from_tytx` and `__tytx_json_native__`.
 
@@ -69,6 +71,8 @@ A custom type is a Rust type. `TypeKey::of::<T>()` identifies it in the registry
 - `str()` of a custom value is `<Name object>`. Python writes the module and the memory address.
 - The subtype dictionary stores a `TypeKey`. Python stores the class object.
 - `register_class` does not return the class: Rust has no decorators. The trait makes every hook present, so the Python AttributeError for a missing hook does not occur.
+- A built-in serializer that gets a value of another type returns a TypeError. Python raises the error of the missing method.
+- `TytxClass::to_tytx` returns a `String` and cannot fail. A Python `to_tytx` method can raise. Use `register_type` for a serializer that can fail.
 - `to_tytx_iter` and `from_tytx_iter` translate only the sync form. Python also accepts an async source and then gives an async iterator.
 - Python picks orjson or the stdlib json module (`HAS_ORJSON`, `USE_ORJSON`, `use_orjson`). Rust has one JSON engine. Its output equals the orjson output: compact separators, non-ASCII characters left unescaped, floats such as `1e16` and `0.00001`. The stdlib json module writes `1e+16` and `1e-05` for these floats.
 - `Transport` is an enum. The Python "Unknown transport" ValueError does not occur.

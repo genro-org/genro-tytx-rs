@@ -20,15 +20,24 @@ use crate::value::Value;
 /// Returns:
 ///     (true, "serialized::SUFFIX") if type is registered and needs suffix
 ///     (false, str(value)) if type not registered or json_native without force
-pub fn raw_encode(registry: &Registry, value: &Value, force_suffix: bool) -> (bool, String) {
+///
+/// Errors: the error of the serializer, as the Python exception goes up.
+pub fn raw_encode(
+    registry: &Registry,
+    value: &Value,
+    force_suffix: bool,
+) -> Result<(bool, String)> {
     let Some(entry) = get_type_entry(registry, value) else {
-        return (false, value.to_string());
+        return Ok((false, value.to_string()));
     };
     let (suffix, serializer, json_native) = entry;
     if *json_native && !force_suffix {
-        return (false, value.to_string());
+        return Ok((false, value.to_string()));
     }
-    (true, format!("{}::{}", serializer(value), suffix))
+    Ok((
+        true,
+        format!("{}::{}", serializer(registry, value)?, suffix),
+    ))
 }
 
 /// Decode a string with TYTX suffix.
