@@ -1,0 +1,4226 @@
+{
+ "python_version": "0.16.4",
+ "cases": [
+  {
+   "value": 1,
+   "json_none": {
+    "ok": "1"
+   },
+   "json": {
+    "ok": "\"1\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>1</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "01"
+   },
+   "raw_json": {
+    "ok": "1"
+   },
+   "raw_msgpack": {
+    "hex": "01"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got int"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1::L"
+   },
+   "json_dumps": {
+    "hex": "31"
+   },
+   "iter": {
+    "ok": 1
+   },
+   "decoded_json_none": {
+    "ok": 1
+   },
+   "decoded_json": {
+    "ok": 1
+   },
+   "decoded_xml": {
+    "ok": 1
+   },
+   "decoded_msgpack": {
+    "ok": 1
+   }
+  },
+  {
+   "value": -5,
+   "json_none": {
+    "ok": "-5"
+   },
+   "json": {
+    "ok": "\"-5\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>-5</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "fb"
+   },
+   "raw_json": {
+    "ok": "-5"
+   },
+   "raw_msgpack": {
+    "hex": "fb"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got int"
+    ]
+   },
+   "force_suffix": {
+    "ok": "-5::L"
+   },
+   "json_dumps": {
+    "hex": "2d35"
+   },
+   "iter": {
+    "ok": -5
+   },
+   "decoded_json_none": {
+    "ok": -5
+   },
+   "decoded_json": {
+    "ok": -5
+   },
+   "decoded_xml": {
+    "ok": -5
+   },
+   "decoded_msgpack": {
+    "ok": -5
+   }
+  },
+  {
+   "value": 0,
+   "json_none": {
+    "ok": "0"
+   },
+   "json": {
+    "ok": "\"0\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>0</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "00"
+   },
+   "raw_json": {
+    "ok": "0"
+   },
+   "raw_msgpack": {
+    "hex": "00"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got int"
+    ]
+   },
+   "force_suffix": {
+    "ok": "0::L"
+   },
+   "json_dumps": {
+    "hex": "30"
+   },
+   "iter": {
+    "ok": 0
+   },
+   "decoded_json_none": {
+    "ok": 0
+   },
+   "decoded_json": {
+    "ok": 0
+   },
+   "decoded_xml": {
+    "ok": 0
+   },
+   "decoded_msgpack": {
+    "ok": 0
+   }
+  },
+  {
+   "value": 1099511627776,
+   "json_none": {
+    "ok": "1099511627776"
+   },
+   "json": {
+    "ok": "\"1099511627776\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>1099511627776</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cf0000010000000000"
+   },
+   "raw_json": {
+    "ok": "1099511627776"
+   },
+   "raw_msgpack": {
+    "hex": "cf0000010000000000"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got int"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1099511627776::L"
+   },
+   "json_dumps": {
+    "hex": "31303939353131363237373736"
+   },
+   "iter": {
+    "ok": 1099511627776
+   },
+   "decoded_json_none": {
+    "ok": 1099511627776
+   },
+   "decoded_json": {
+    "ok": 1099511627776
+   },
+   "decoded_xml": {
+    "ok": 1099511627776
+   },
+   "decoded_msgpack": {
+    "ok": 1099511627776
+   }
+  },
+  {
+   "value": true,
+   "json_none": {
+    "ok": "true"
+   },
+   "json": {
+    "ok": "\"true\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>true</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c3"
+   },
+   "raw_json": {
+    "ok": "true"
+   },
+   "raw_msgpack": {
+    "hex": "c3"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got bool"
+    ]
+   },
+   "force_suffix": {
+    "ok": "true::B"
+   },
+   "json_dumps": {
+    "hex": "74727565"
+   },
+   "iter": {
+    "ok": true
+   },
+   "decoded_json_none": {
+    "ok": true
+   },
+   "decoded_json": {
+    "ok": true
+   },
+   "decoded_xml": {
+    "ok": true
+   },
+   "decoded_msgpack": {
+    "ok": true
+   }
+  },
+  {
+   "value": false,
+   "json_none": {
+    "ok": "false"
+   },
+   "json": {
+    "ok": "\"false\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>false</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c2"
+   },
+   "raw_json": {
+    "ok": "false"
+   },
+   "raw_msgpack": {
+    "hex": "c2"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got bool"
+    ]
+   },
+   "force_suffix": {
+    "ok": "false::B"
+   },
+   "json_dumps": {
+    "hex": "66616c7365"
+   },
+   "iter": {
+    "ok": false
+   },
+   "decoded_json_none": {
+    "ok": false
+   },
+   "decoded_json": {
+    "ok": false
+   },
+   "decoded_xml": {
+    "ok": false
+   },
+   "decoded_msgpack": {
+    "ok": false
+   }
+  },
+  {
+   "value": null,
+   "json_none": {
+    "ok": "null"
+   },
+   "json": {
+    "ok": "\"null\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>null</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c0"
+   },
+   "raw_json": {
+    "ok": "null"
+   },
+   "raw_msgpack": {
+    "hex": "c0"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got NoneType"
+    ]
+   },
+   "force_suffix": {
+    "ok": "::NN"
+   },
+   "json_dumps": {
+    "hex": "6e756c6c"
+   },
+   "iter": {
+    "ok": null
+   },
+   "decoded_json_none": {
+    "ok": null
+   },
+   "decoded_json": {
+    "ok": null
+   },
+   "decoded_xml": {
+    "ok": null
+   },
+   "decoded_msgpack": {
+    "ok": null
+   }
+  },
+  {
+   "value": 3.14,
+   "json_none": {
+    "ok": "3.14"
+   },
+   "json": {
+    "ok": "\"3.14\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>3.14</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb40091eb851eb851f"
+   },
+   "raw_json": {
+    "ok": "3.14"
+   },
+   "raw_msgpack": {
+    "hex": "cb40091eb851eb851f"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "3.14::R"
+   },
+   "json_dumps": {
+    "hex": "332e3134"
+   },
+   "iter": {
+    "ok": 3.14
+   },
+   "decoded_json_none": {
+    "ok": 3.14
+   },
+   "decoded_json": {
+    "ok": 3.14
+   },
+   "decoded_xml": {
+    "ok": 3.14
+   },
+   "decoded_msgpack": {
+    "ok": 3.14
+   }
+  },
+  {
+   "value": 1e+16,
+   "json_none": {
+    "ok": "1e16"
+   },
+   "json": {
+    "ok": "\"1e16\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>1e16</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb4341c37937e08000"
+   },
+   "raw_json": {
+    "ok": "1e16"
+   },
+   "raw_msgpack": {
+    "hex": "cb4341c37937e08000"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1e+16::R"
+   },
+   "json_dumps": {
+    "hex": "31653136"
+   },
+   "iter": {
+    "ok": 1e+16
+   },
+   "decoded_json_none": {
+    "ok": 1e+16
+   },
+   "decoded_json": {
+    "ok": 1e+16
+   },
+   "decoded_xml": {
+    "ok": 1e+16
+   },
+   "decoded_msgpack": {
+    "ok": 1e+16
+   }
+  },
+  {
+   "value": 1e-07,
+   "json_none": {
+    "ok": "1e-7"
+   },
+   "json": {
+    "ok": "\"1e-7\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>1e-7</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb3e7ad7f29abcaf48"
+   },
+   "raw_json": {
+    "ok": "1e-7"
+   },
+   "raw_msgpack": {
+    "hex": "cb3e7ad7f29abcaf48"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1e-07::R"
+   },
+   "json_dumps": {
+    "hex": "31652d37"
+   },
+   "iter": {
+    "ok": 1e-07
+   },
+   "decoded_json_none": {
+    "ok": 1e-07
+   },
+   "decoded_json": {
+    "ok": 1e-07
+   },
+   "decoded_xml": {
+    "ok": 1e-07
+   },
+   "decoded_msgpack": {
+    "ok": 1e-07
+   }
+  },
+  {
+   "value": 1e-05,
+   "json_none": {
+    "ok": "0.00001"
+   },
+   "json": {
+    "ok": "\"0.00001\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>0.00001</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb3ee4f8b588e368f1"
+   },
+   "raw_json": {
+    "ok": "0.00001"
+   },
+   "raw_msgpack": {
+    "hex": "cb3ee4f8b588e368f1"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1e-05::R"
+   },
+   "json_dumps": {
+    "hex": "302e3030303031"
+   },
+   "iter": {
+    "ok": 1e-05
+   },
+   "decoded_json_none": {
+    "ok": 1e-05
+   },
+   "decoded_json": {
+    "ok": 1e-05
+   },
+   "decoded_xml": {
+    "ok": 1e-05
+   },
+   "decoded_msgpack": {
+    "ok": 1e-05
+   }
+  },
+  {
+   "value": 0.0,
+   "json_none": {
+    "ok": "0.0"
+   },
+   "json": {
+    "ok": "\"0.0\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>0.0</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb0000000000000000"
+   },
+   "raw_json": {
+    "ok": "0.0"
+   },
+   "raw_msgpack": {
+    "hex": "cb0000000000000000"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "0.0::R"
+   },
+   "json_dumps": {
+    "hex": "302e30"
+   },
+   "iter": {
+    "ok": 0.0
+   },
+   "decoded_json_none": {
+    "ok": 0.0
+   },
+   "decoded_json": {
+    "ok": 0.0
+   },
+   "decoded_xml": {
+    "ok": 0.0
+   },
+   "decoded_msgpack": {
+    "ok": 0.0
+   }
+  },
+  {
+   "value": -0.0,
+   "json_none": {
+    "ok": "-0.0"
+   },
+   "json": {
+    "ok": "\"-0.0\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>-0.0</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb8000000000000000"
+   },
+   "raw_json": {
+    "ok": "-0.0"
+   },
+   "raw_msgpack": {
+    "hex": "cb8000000000000000"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "-0.0::R"
+   },
+   "json_dumps": {
+    "hex": "2d302e30"
+   },
+   "iter": {
+    "ok": -0.0
+   },
+   "decoded_json_none": {
+    "ok": -0.0
+   },
+   "decoded_json": {
+    "ok": -0.0
+   },
+   "decoded_xml": {
+    "ok": -0.0
+   },
+   "decoded_msgpack": {
+    "ok": -0.0
+   }
+  },
+  {
+   "value": 123000000.0,
+   "json_none": {
+    "ok": "123000000.0"
+   },
+   "json": {
+    "ok": "\"123000000.0\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>123000000.0</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb419d535300000000"
+   },
+   "raw_json": {
+    "ok": "123000000.0"
+   },
+   "raw_msgpack": {
+    "hex": "cb419d535300000000"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "123000000.0::R"
+   },
+   "json_dumps": {
+    "hex": "3132333030303030302e30"
+   },
+   "iter": {
+    "ok": 123000000.0
+   },
+   "decoded_json_none": {
+    "ok": 123000000.0
+   },
+   "decoded_json": {
+    "ok": 123000000.0
+   },
+   "decoded_xml": {
+    "ok": 123000000.0
+   },
+   "decoded_msgpack": {
+    "ok": 123000000.0
+   }
+  },
+  {
+   "value": 0.1,
+   "json_none": {
+    "ok": "0.1"
+   },
+   "json": {
+    "ok": "\"0.1\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>0.1</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "cb3fb999999999999a"
+   },
+   "raw_json": {
+    "ok": "0.1"
+   },
+   "raw_msgpack": {
+    "hex": "cb3fb999999999999a"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got float"
+    ]
+   },
+   "force_suffix": {
+    "ok": "0.1::R"
+   },
+   "json_dumps": {
+    "hex": "302e31"
+   },
+   "iter": {
+    "ok": 0.1
+   },
+   "decoded_json_none": {
+    "ok": 0.1
+   },
+   "decoded_json": {
+    "ok": 0.1
+   },
+   "decoded_xml": {
+    "ok": 0.1
+   },
+   "decoded_msgpack": {
+    "ok": 0.1
+   }
+  },
+  {
+   "value": "",
+   "json_none": {
+    "ok": "\"\""
+   },
+   "json": {
+    "ok": "\"\"\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a0"
+   },
+   "raw_json": {
+    "ok": "\"\""
+   },
+   "raw_msgpack": {
+    "hex": "a0"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"\""
+   },
+   "json_dumps": {
+    "hex": "2222"
+   },
+   "iter": {
+    "ok": ""
+   },
+   "decoded_json_none": {
+    "ok": ""
+   },
+   "decoded_json": {
+    "ok": ""
+   },
+   "decoded_xml": {
+    "ok": ""
+   },
+   "decoded_msgpack": {
+    "ok": ""
+   }
+  },
+  {
+   "value": "hello",
+   "json_none": {
+    "ok": "\"hello\""
+   },
+   "json": {
+    "ok": "\"\"hello\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"hello\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a568656c6c6f"
+   },
+   "raw_json": {
+    "ok": "\"hello\""
+   },
+   "raw_msgpack": {
+    "hex": "a568656c6c6f"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"hello\""
+   },
+   "json_dumps": {
+    "hex": "2268656c6c6f22"
+   },
+   "iter": {
+    "ok": "hello"
+   },
+   "decoded_json_none": {
+    "ok": "hello"
+   },
+   "decoded_json": {
+    "ok": "hello"
+   },
+   "decoded_xml": {
+    "ok": "hello"
+   },
+   "decoded_msgpack": {
+    "ok": "hello"
+   }
+  },
+  {
+   "value": "àè😀",
+   "json_none": {
+    "ok": "\"àè😀\""
+   },
+   "json": {
+    "ok": "\"\"àè😀\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"àè😀\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a8c3a0c3a8f09f9880"
+   },
+   "raw_json": {
+    "ok": "\"àè😀\""
+   },
+   "raw_msgpack": {
+    "hex": "a8c3a0c3a8f09f9880"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"àè😀\""
+   },
+   "json_dumps": {
+    "hex": "22c3a0c3a8f09f988022"
+   },
+   "iter": {
+    "ok": "àè😀"
+   },
+   "decoded_json_none": {
+    "ok": "àè😀"
+   },
+   "decoded_json": {
+    "ok": "àè😀"
+   },
+   "decoded_xml": {
+    "ok": "àè😀"
+   },
+   "decoded_msgpack": {
+    "ok": "àè😀"
+   }
+  },
+  {
+   "value": "line\nbreak\t\"q\"\\",
+   "json_none": {
+    "ok": "\"line\\nbreak\\t\\\"q\\\"\\\\\""
+   },
+   "json": {
+    "ok": "\"\"line\\nbreak\\t\\\"q\\\"\\\\\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"line\\nbreak\\t\\\"q\\\"\\\\\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "af6c696e650a627265616b092271225c"
+   },
+   "raw_json": {
+    "ok": "\"line\\nbreak\\t\\\"q\\\"\\\\\""
+   },
+   "raw_msgpack": {
+    "hex": "af6c696e650a627265616b092271225c"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"line\\nbreak\\t\\\"q\\\"\\\\\""
+   },
+   "json_dumps": {
+    "hex": "226c696e655c6e627265616b5c745c22715c225c5c22"
+   },
+   "iter": {
+    "ok": "line\nbreak\t\"q\"\\"
+   },
+   "decoded_json_none": {
+    "ok": "line\nbreak\t\"q\"\\"
+   },
+   "decoded_json": {
+    "ok": "line\nbreak\t\"q\"\\"
+   },
+   "decoded_xml": {
+    "ok": "line\nbreak\t\"q\"\\"
+   },
+   "decoded_msgpack": {
+    "ok": "line\nbreak\t\"q\"\\"
+   }
+  },
+  {
+   "value": "\u0001",
+   "json_none": {
+    "ok": "\"\\u0001\""
+   },
+   "json": {
+    "ok": "\"\"\\u0001\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"\\u0001\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a2017f"
+   },
+   "raw_json": {
+    "ok": "\"\\u0001\""
+   },
+   "raw_msgpack": {
+    "hex": "a2017f"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"\\u0001\""
+   },
+   "json_dumps": {
+    "hex": "225c75303030317f22"
+   },
+   "iter": {
+    "ok": "\u0001"
+   },
+   "decoded_json_none": {
+    "ok": "\u0001"
+   },
+   "decoded_json": {
+    "ok": "\u0001"
+   },
+   "decoded_xml": {
+    "ok": "\u0001"
+   },
+   "decoded_msgpack": {
+    "ok": "\u0001"
+   }
+  },
+  {
+   "value": "42",
+   "json_none": {
+    "ok": "\"42\""
+   },
+   "json": {
+    "ok": "\"\"42\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"42\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a23432"
+   },
+   "raw_json": {
+    "ok": "\"42\""
+   },
+   "raw_msgpack": {
+    "hex": "a23432"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"42\""
+   },
+   "json_dumps": {
+    "hex": "22343222"
+   },
+   "iter": {
+    "ok": "42"
+   },
+   "decoded_json_none": {
+    "ok": "42"
+   },
+   "decoded_json": {
+    "ok": "42"
+   },
+   "decoded_xml": {
+    "ok": 42
+   },
+   "decoded_msgpack": {
+    "ok": "42"
+   }
+  },
+  {
+   "value": "x::N",
+   "json_none": {
+    "ok": "\"x::N\""
+   },
+   "json": {
+    "ok": "\"\"x::N\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"x::N\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a4783a3a4e"
+   },
+   "raw_json": {
+    "ok": "\"x::N\""
+   },
+   "raw_msgpack": {
+    "hex": "a4783a3a4e"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"x::N\""
+   },
+   "json_dumps": {
+    "hex": "22783a3a4e22"
+   },
+   "iter": {
+    "ok": "x::N"
+   },
+   "decoded_json_none": {
+    "error": [
+     "InvalidOperation",
+     "[<class 'decimal.ConversionSyntax'>]"
+    ]
+   },
+   "decoded_json": {
+    "error": [
+     "InvalidOperation",
+     "[<class 'decimal.ConversionSyntax'>]"
+    ]
+   },
+   "decoded_xml": {
+    "error": [
+     "InvalidOperation",
+     "[<class 'decimal.ConversionSyntax'>]"
+    ]
+   },
+   "decoded_msgpack": {
+    "ok": "x::N"
+   }
+  },
+  {
+   "value": "a::b",
+   "json_none": {
+    "ok": "\"a::b\""
+   },
+   "json": {
+    "ok": "\"\"a::b\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"a::b\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a4613a3a62"
+   },
+   "raw_json": {
+    "ok": "\"a::b\""
+   },
+   "raw_msgpack": {
+    "hex": "a4613a3a62"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"a::b\""
+   },
+   "json_dumps": {
+    "hex": "22613a3a6222"
+   },
+   "iter": {
+    "ok": "a::b"
+   },
+   "decoded_json_none": {
+    "ok": "a::b"
+   },
+   "decoded_json": {
+    "ok": "a::b"
+   },
+   "decoded_xml": {
+    "ok": "a::b"
+   },
+   "decoded_msgpack": {
+    "ok": "a::b"
+   }
+  },
+  {
+   "value": "\"q\"",
+   "json_none": {
+    "ok": "\"\\\"q\\\"\""
+   },
+   "json": {
+    "ok": "\"\"\\\"q\\\"\"\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"\\\"q\\\"\"</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "a3227122"
+   },
+   "raw_json": {
+    "ok": "\"\\\"q\\\"\""
+   },
+   "raw_msgpack": {
+    "hex": "a3227122"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got str"
+    ]
+   },
+   "force_suffix": {
+    "ok": "\"\\\"q\\\"\""
+   },
+   "json_dumps": {
+    "hex": "225c22715c2222"
+   },
+   "iter": {
+    "ok": "\"q\""
+   },
+   "decoded_json_none": {
+    "ok": "\"q\""
+   },
+   "decoded_json": {
+    "ok": "\"q\""
+   },
+   "decoded_xml": {
+    "ok": "q"
+   },
+   "decoded_msgpack": {
+    "ok": "\"q\""
+   }
+  },
+  {
+   "value": {
+    "_type": "Decimal",
+    "value": "100.50"
+   },
+   "json_none": {
+    "ok": "100.50::N"
+   },
+   "json": {
+    "ok": "\"100.50::N\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>100.50::N</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c706013130302e3530"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got Decimal"
+    ]
+   },
+   "force_suffix": {
+    "ok": "100.50::N"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": "100.50::N"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "100.50"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "100.50"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "100.50"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "100.50"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "Decimal",
+    "value": "0"
+   },
+   "json_none": {
+    "ok": "0::N"
+   },
+   "json": {
+    "ok": "\"0::N\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>0::N</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d40130"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got Decimal"
+    ]
+   },
+   "force_suffix": {
+    "ok": "0::N"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": "0::N"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "0"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "0"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "0"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "0"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "Decimal",
+    "value": "-999.99"
+   },
+   "json_none": {
+    "ok": "-999.99::N"
+   },
+   "json": {
+    "ok": "\"-999.99::N\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>-999.99::N</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c707012d3939392e3939"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got Decimal"
+    ]
+   },
+   "force_suffix": {
+    "ok": "-999.99::N"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": "-999.99::N"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "-999.99"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "-999.99"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "-999.99"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "-999.99"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "Decimal",
+    "value": "1E-7"
+   },
+   "json_none": {
+    "ok": "1E-7::N"
+   },
+   "json": {
+    "ok": "\"1E-7::N\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>1E-7::N</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d60131452d37"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got Decimal"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1E-7::N"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": "1E-7::N"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "1E-7"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "1E-7"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "1E-7"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "1E-7"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "Decimal",
+    "value": "123456.789012"
+   },
+   "json_none": {
+    "ok": "123456.789012::N"
+   },
+   "json": {
+    "ok": "\"123456.789012::N\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>123456.789012::N</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c70d013132333435362e373839303132"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got Decimal"
+    ]
+   },
+   "force_suffix": {
+    "ok": "123456.789012::N"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": "123456.789012::N"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "123456.789012"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "123456.789012"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "123456.789012"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "Decimal",
+     "value": "123456.789012"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "date",
+    "value": "2025-01-15"
+   },
+   "json_none": {
+    "ok": "2025-01-15::D"
+   },
+   "json": {
+    "ok": "\"2025-01-15::D\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2025-01-15::D</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c70a02323032352d30312d3135"
+   },
+   "raw_json": {
+    "ok": "\"2025-01-15\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.date' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got date"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2025-01-15::D"
+   },
+   "json_dumps": {
+    "hex": "22323032352d30312d313522"
+   },
+   "iter": {
+    "ok": "2025-01-15::D"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "date",
+     "value": "2025-01-15"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "date",
+     "value": "2025-01-15"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "date",
+     "value": "2025-01-15"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "date",
+     "value": "2025-01-15"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "date",
+    "value": "0001-01-01"
+   },
+   "json_none": {
+    "ok": "0001-01-01::D"
+   },
+   "json": {
+    "ok": "\"0001-01-01::D\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>0001-01-01::D</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c70a02303030312d30312d3031"
+   },
+   "raw_json": {
+    "ok": "\"0001-01-01\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.date' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got date"
+    ]
+   },
+   "force_suffix": {
+    "ok": "0001-01-01::D"
+   },
+   "json_dumps": {
+    "hex": "22303030312d30312d303122"
+   },
+   "iter": {
+    "ok": "0001-01-01::D"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "date",
+     "value": "0001-01-01"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "date",
+     "value": "0001-01-01"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "date",
+     "value": "0001-01-01"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "date",
+     "value": "0001-01-01"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime_naive",
+    "value": "2025-01-15T10:30:00"
+   },
+   "json_none": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "json": {
+    "ok": "\"2025-01-15T10:30:00.000Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2025-01-15T10:30:00.000Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d6ff67878e28"
+   },
+   "raw_json": {
+    "ok": "\"2025-01-15T10:30:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22323032352d30312d31355431303a33303a303022"
+   },
+   "iter": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime_naive",
+    "value": "2025-01-15T10:30:00.123456"
+   },
+   "json_none": {
+    "ok": "2025-01-15T10:30:00.123Z::DHZ"
+   },
+   "json": {
+    "ok": "\"2025-01-15T10:30:00.123Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2025-01-15T10:30:00.123Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d7ff1d6f280067878e28"
+   },
+   "raw_json": {
+    "ok": "\"2025-01-15T10:30:00.123456\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2025-01-15T10:30:00.123Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22323032352d30312d31355431303a33303a30302e31323334353622"
+   },
+   "iter": {
+    "ok": "2025-01-15T10:30:00.123Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.123000+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.123000+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.123000+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.123456+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime",
+    "value": "2025-01-15T10:30:00+00:00"
+   },
+   "json_none": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "json": {
+    "ok": "\"2025-01-15T10:30:00.000Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2025-01-15T10:30:00.000Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d6ff67878e28"
+   },
+   "raw_json": {
+    "ok": "\"2025-01-15T10:30:00+00:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22323032352d30312d31355431303a33303a30302b30303a303022"
+   },
+   "iter": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime",
+    "value": "2025-01-15T11:30:00+01:00"
+   },
+   "json_none": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "json": {
+    "ok": "\"2025-01-15T10:30:00.000Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2025-01-15T10:30:00.000Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d6ff67878e28"
+   },
+   "raw_json": {
+    "ok": "\"2025-01-15T11:30:00+01:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22323032352d30312d31355431313a33303a30302b30313a303022"
+   },
+   "iter": {
+    "ok": "2025-01-15T10:30:00.000Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime",
+    "value": "1969-12-31T23:59:59.500000+00:00"
+   },
+   "json_none": {
+    "ok": "1969-12-31T23:59:59.500Z::DHZ"
+   },
+   "json": {
+    "ok": "\"1969-12-31T23:59:59.500Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>1969-12-31T23:59:59.500Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d7ff7735940000000000"
+   },
+   "raw_json": {
+    "ok": "\"1969-12-31T23:59:59.500000+00:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "1969-12-31T23:59:59.500Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22313936392d31322d33315432333a35393a35392e3530303030302b30303a303022"
+   },
+   "iter": {
+    "ok": "1969-12-31T23:59:59.500Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "1969-12-31T23:59:59.500000+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "1969-12-31T23:59:59.500000+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "1969-12-31T23:59:59.500000+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "1970-01-01T00:00:00.500000+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime",
+    "value": "2025-01-15T10:30:00.001000+00:00"
+   },
+   "json_none": {
+    "ok": "2025-01-15T10:30:00.001Z::DHZ"
+   },
+   "json": {
+    "ok": "\"2025-01-15T10:30:00.001Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2025-01-15T10:30:00.001Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d7ff003d090067878e28"
+   },
+   "raw_json": {
+    "ok": "\"2025-01-15T10:30:00.001000+00:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2025-01-15T10:30:00.001Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22323032352d30312d31355431303a33303a30302e3030313030302b30303a303022"
+   },
+   "iter": {
+    "ok": "2025-01-15T10:30:00.001Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.001000+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.001000+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.001000+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2025-01-15T10:30:00.001000+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "datetime",
+    "value": "2600-01-01T00:00:00+00:00"
+   },
+   "json_none": {
+    "ok": "2600-01-01T00:00:00.000Z::DHZ"
+   },
+   "json": {
+    "ok": "\"2600-01-01T00:00:00.000Z::DHZ\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>2600-01-01T00:00:00.000Z::DHZ</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c70cff0000000000000004a0fe7280"
+   },
+   "raw_json": {
+    "ok": "\"2600-01-01T00:00:00+00:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.datetime' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got datetime"
+    ]
+   },
+   "force_suffix": {
+    "ok": "2600-01-01T00:00:00.000Z::DHZ"
+   },
+   "json_dumps": {
+    "hex": "22323630302d30312d30315430303a30303a30302b30303a303022"
+   },
+   "iter": {
+    "ok": "2600-01-01T00:00:00.000Z::DHZ"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2600-01-01T00:00:00+00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2600-01-01T00:00:00+00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2600-01-01T00:00:00+00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "datetime",
+     "value": "2600-01-01T00:00:00+00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "time",
+    "value": "10:30:00"
+   },
+   "json_none": {
+    "ok": "10:30:00.000::H"
+   },
+   "json": {
+    "ok": "\"10:30:00.000::H\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>10:30:00.000::H</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d70331303a33303a3030"
+   },
+   "raw_json": {
+    "ok": "\"10:30:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.time' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got time"
+    ]
+   },
+   "force_suffix": {
+    "ok": "10:30:00.000::H"
+   },
+   "json_dumps": {
+    "hex": "2231303a33303a303022"
+   },
+   "iter": {
+    "ok": "10:30:00.000::H"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "time",
+    "value": "10:30:45.123456"
+   },
+   "json_none": {
+    "ok": "10:30:45.123::H"
+   },
+   "json": {
+    "ok": "\"10:30:45.123::H\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>10:30:45.123::H</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c70f0331303a33303a34352e313233343536"
+   },
+   "raw_json": {
+    "ok": "\"10:30:45.123456\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.time' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got time"
+    ]
+   },
+   "force_suffix": {
+    "ok": "10:30:45.123::H"
+   },
+   "json_dumps": {
+    "hex": "2231303a33303a34352e31323334353622"
+   },
+   "iter": {
+    "ok": "10:30:45.123::H"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:45.123000"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:45.123000"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:45.123000"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "time",
+     "value": "10:30:45.123456"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "time",
+    "value": "00:00:00"
+   },
+   "json_none": {
+    "ok": "00:00:00.000::H"
+   },
+   "json": {
+    "ok": "\"00:00:00.000::H\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>00:00:00.000::H</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "d70330303a30303a3030"
+   },
+   "raw_json": {
+    "ok": "\"00:00:00\""
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.time' object"
+    ]
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got time"
+    ]
+   },
+   "force_suffix": {
+    "ok": "00:00:00.000::H"
+   },
+   "json_dumps": {
+    "hex": "2230303a30303a303022"
+   },
+   "iter": {
+    "ok": "00:00:00.000::H"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "time",
+     "value": "00:00:00"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "time",
+     "value": "00:00:00"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "time",
+     "value": "00:00:00"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "time",
+     "value": "00:00:00"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "bytes",
+    "value": ""
+   },
+   "json_none": {
+    "ok": "::RAW"
+   },
+   "json": {
+    "ok": "\"::RAW\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>::RAW</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c400"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: bytes"
+    ]
+   },
+   "raw_msgpack": {
+    "hex": "c400"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got bytes"
+    ]
+   },
+   "force_suffix": {
+    "ok": "::RAW"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: bytes"
+    ]
+   },
+   "iter": {
+    "ok": "::RAW"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "bytes",
+     "value": ""
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "bytes",
+     "value": ""
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "bytes",
+     "value": ""
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "bytes",
+     "value": ""
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "bytes",
+    "value": "AGFi"
+   },
+   "json_none": {
+    "ok": "AGFi::RAW"
+   },
+   "json": {
+    "ok": "\"AGFi::RAW\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>AGFi::RAW</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c403006162"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: bytes"
+    ]
+   },
+   "raw_msgpack": {
+    "hex": "c403006162"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got bytes"
+    ]
+   },
+   "force_suffix": {
+    "ok": "AGFi::RAW"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: bytes"
+    ]
+   },
+   "iter": {
+    "ok": "AGFi::RAW"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AGFi"
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AGFi"
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AGFi"
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AGFi"
+    }
+   }
+  },
+  {
+   "value": {
+    "_type": "bytes",
+    "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+   },
+   "json_none": {
+    "ok": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==::RAW"
+   },
+   "json": {
+    "ok": "\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==::RAW\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==::RAW</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "c50100000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: bytes"
+    ]
+   },
+   "raw_msgpack": {
+    "hex": "c50100000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   },
+   "qs": {
+    "error": [
+     "TypeError",
+     "to_qs expects dict or list, got bytes"
+    ]
+   },
+   "force_suffix": {
+    "ok": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==::RAW"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: bytes"
+    ]
+   },
+   "iter": {
+    "ok": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==::RAW"
+   },
+   "decoded_json_none": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "_type": "bytes",
+     "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+    }
+   }
+  },
+  {
+   "value": [],
+   "json_none": {
+    "ok": "[]"
+   },
+   "json": {
+    "ok": "\"[]\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>[]</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "90"
+   },
+   "raw_json": {
+    "ok": "[]"
+   },
+   "raw_msgpack": {
+    "hex": "90"
+   },
+   "qs": {
+    "ok": "::QS"
+   },
+   "force_suffix": {
+    "ok": "[]"
+   },
+   "json_dumps": {
+    "hex": "5b5d"
+   },
+   "iter": {
+    "ok": []
+   },
+   "decoded_json_none": {
+    "ok": []
+   },
+   "decoded_json": {
+    "ok": []
+   },
+   "decoded_xml": {
+    "ok": []
+   },
+   "decoded_msgpack": {
+    "ok": []
+   },
+   "decoded_qs": {
+    "ok": []
+   }
+  },
+  {
+   "value": {},
+   "json_none": {
+    "ok": "{}"
+   },
+   "json": {
+    "ok": "\"{}\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>{}</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "80"
+   },
+   "raw_json": {
+    "ok": "{}"
+   },
+   "raw_msgpack": {
+    "hex": "80"
+   },
+   "qs": {
+    "ok": "::QS"
+   },
+   "force_suffix": {
+    "ok": "{}"
+   },
+   "json_dumps": {
+    "hex": "7b7d"
+   },
+   "iter": {
+    "ok": {}
+   },
+   "decoded_json_none": {
+    "ok": {}
+   },
+   "decoded_json": {
+    "ok": {}
+   },
+   "decoded_xml": {
+    "ok": {}
+   },
+   "decoded_msgpack": {
+    "ok": {}
+   },
+   "decoded_qs": {
+    "ok": []
+   }
+  },
+  {
+   "value": [
+    1,
+    "a",
+    true,
+    null,
+    2.5
+   ],
+   "json_none": {
+    "ok": "[1,\"a\",true,null,2.5]"
+   },
+   "json": {
+    "ok": "\"[1,\"a\",true,null,2.5]\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>[1,\"a\",true,null,2.5]</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "9501a161c3c0cb4004000000000000"
+   },
+   "raw_json": {
+    "ok": "[1,\"a\",true,null,2.5]"
+   },
+   "raw_msgpack": {
+    "hex": "9501a161c3c0cb4004000000000000"
+   },
+   "qs": {
+    "ok": "1&a&True&None&2.5::QS"
+   },
+   "force_suffix": {
+    "ok": "[1,\"a\",true,null,2.5]"
+   },
+   "json_dumps": {
+    "hex": "5b312c2261222c747275652c6e756c6c2c322e355d"
+   },
+   "iter": {
+    "ok": [
+     1,
+     "a",
+     true,
+     null,
+     2.5
+    ]
+   },
+   "decoded_json_none": {
+    "ok": [
+     1,
+     "a",
+     true,
+     null,
+     2.5
+    ]
+   },
+   "decoded_json": {
+    "ok": [
+     1,
+     "a",
+     true,
+     null,
+     2.5
+    ]
+   },
+   "decoded_xml": {
+    "ok": [
+     1,
+     "a",
+     true,
+     null,
+     2.5
+    ]
+   },
+   "decoded_msgpack": {
+    "ok": [
+     1,
+     "a",
+     true,
+     null,
+     2.5
+    ]
+   },
+   "decoded_qs": {
+    "ok": [
+     1,
+     "a",
+     "True",
+     "None",
+     2.5
+    ]
+   }
+  },
+  {
+   "value": {
+    "a": 1,
+    "b": [
+     {
+      "_type": "Decimal",
+      "value": "1.1"
+     },
+     {
+      "c": {
+       "_type": "date",
+       "value": "2025-06-15"
+      }
+     }
+    ],
+    "z": null
+   },
+   "json_none": {
+    "ok": "{\"a\":1,\"b\":[\"1.1::N\",{\"c\":\"2025-06-15::D\"}],\"z\":null}::JS"
+   },
+   "json": {
+    "ok": "\"{\"a\":1,\"b\":[\"1.1::N\",{\"c\":\"2025-06-15::D\"}],\"z\":null}::JS\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>{\"a\":1,\"b\":[\"1.1::N\",{\"c\":\"2025-06-15::D\"}],\"z\":null}::JS</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "83a16101a16292c70301312e3181a163c70a02323032352d30362d3135a17ac0"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "ok": "a=1::L&b=[Decimal('1.1'), {'c': datetime.date(2025, 6, 15)}]&z=::NN::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"a\":1,\"b\":[\"1.1::N\",{\"c\":\"2025-06-15::D\"}],\"z\":null}::JS"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": {
+     "a": 1,
+     "b": [
+      "1.1::N",
+      {
+       "c": "2025-06-15::D"
+      }
+     ],
+     "z": null
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "a": 1,
+     "b": [
+      {
+       "_type": "Decimal",
+       "value": "1.1"
+      },
+      {
+       "c": {
+        "_type": "date",
+        "value": "2025-06-15"
+       }
+      }
+     ],
+     "z": null
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "a": 1,
+     "b": [
+      {
+       "_type": "Decimal",
+       "value": "1.1"
+      },
+      {
+       "c": {
+        "_type": "date",
+        "value": "2025-06-15"
+       }
+      }
+     ],
+     "z": null
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "a": 1,
+     "b": [
+      {
+       "_type": "Decimal",
+       "value": "1.1"
+      },
+      {
+       "c": {
+        "_type": "date",
+        "value": "2025-06-15"
+       }
+      }
+     ],
+     "z": null
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "a": 1,
+     "b": [
+      {
+       "_type": "Decimal",
+       "value": "1.1"
+      },
+      {
+       "c": {
+        "_type": "date",
+        "value": "2025-06-15"
+       }
+      }
+     ],
+     "z": null
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "a": 1,
+     "b": "[Decimal('1.1'), {'c': datetime.date(2025, 6, 15)}]",
+     "z": null
+    }
+   }
+  },
+  {
+   "value": {
+    "price": {
+     "_type": "Decimal",
+     "value": "999.99"
+    },
+    "at": {
+     "_type": "datetime",
+     "value": "2025-06-15T14:30:00+00:00"
+    },
+    "t": {
+     "_type": "time",
+     "value": "08:00:00"
+    },
+    "s": "è",
+    "n": 200,
+    "neg": -129,
+    "big": 70000
+   },
+   "json_none": {
+    "ok": "{\"price\":\"999.99::N\",\"at\":\"2025-06-15T14:30:00.000Z::DHZ\",\"t\":\"08:00:00.000::H\",\"s\":\"è\",\"n\":200,\"neg\":-129,\"big\":70000}::JS"
+   },
+   "json": {
+    "ok": "\"{\"price\":\"999.99::N\",\"at\":\"2025-06-15T14:30:00.000Z::DHZ\",\"t\":\"08:00:00.000::H\",\"s\":\"è\",\"n\":200,\"neg\":-129,\"big\":70000}::JS\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>{\"price\":\"999.99::N\",\"at\":\"2025-06-15T14:30:00.000Z::DHZ\",\"t\":\"08:00:00.000::H\",\"s\":\"è\",\"n\":200,\"neg\":-129,\"big\":70000}::JS</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "87a57072696365c706013939392e3939a26174d6ff684ed8e8a174d70330383a30303a3030a173a2c3a8a16eccc8a36e6567d1ff7fa3626967ce00011170"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "ok": "price=999.99::N&at=2025-06-15T14:30:00.000Z::DHZ&t=08:00:00.000::H&s=è&n=200::L&neg=-129::L&big=70000::L::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"price\":\"999.99::N\",\"at\":\"2025-06-15T14:30:00.000Z::DHZ\",\"t\":\"08:00:00.000::H\",\"s\":\"è\",\"n\":200,\"neg\":-129,\"big\":70000}::JS"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": {
+     "price": "999.99::N",
+     "at": "2025-06-15T14:30:00.000Z::DHZ",
+     "t": "08:00:00.000::H",
+     "s": "è",
+     "n": 200,
+     "neg": -129,
+     "big": 70000
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "price": {
+      "_type": "Decimal",
+      "value": "999.99"
+     },
+     "at": {
+      "_type": "datetime",
+      "value": "2025-06-15T14:30:00+00:00"
+     },
+     "t": {
+      "_type": "time",
+      "value": "08:00:00"
+     },
+     "s": "è",
+     "n": 200,
+     "neg": -129,
+     "big": 70000
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "price": {
+      "_type": "Decimal",
+      "value": "999.99"
+     },
+     "at": {
+      "_type": "datetime",
+      "value": "2025-06-15T14:30:00+00:00"
+     },
+     "t": {
+      "_type": "time",
+      "value": "08:00:00"
+     },
+     "s": "è",
+     "n": 200,
+     "neg": -129,
+     "big": 70000
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "price": {
+      "_type": "Decimal",
+      "value": "999.99"
+     },
+     "at": {
+      "_type": "datetime",
+      "value": "2025-06-15T14:30:00+00:00"
+     },
+     "t": {
+      "_type": "time",
+      "value": "08:00:00"
+     },
+     "s": "è",
+     "n": 200,
+     "neg": -129,
+     "big": 70000
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "price": {
+      "_type": "Decimal",
+      "value": "999.99"
+     },
+     "at": {
+      "_type": "datetime",
+      "value": "2025-06-15T14:30:00+00:00"
+     },
+     "t": {
+      "_type": "time",
+      "value": "08:00:00"
+     },
+     "s": "è",
+     "n": 200,
+     "neg": -129,
+     "big": 70000
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "price": {
+      "_type": "Decimal",
+      "value": "999.99"
+     },
+     "at": {
+      "_type": "datetime",
+      "value": "2025-06-15T14:30:00+00:00"
+     },
+     "t": {
+      "_type": "time",
+      "value": "08:00:00"
+     },
+     "s": "è",
+     "n": 200,
+     "neg": -129,
+     "big": 70000
+    }
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "attrs": {
+      "id": 123,
+      "s": "x<&>\"\n\t",
+      "d": {
+       "_type": "Decimal",
+       "value": "1.5"
+      },
+      "b": true,
+      "f": 3.14,
+      "n": null,
+      "l": [
+       1,
+       {
+        "_type": "Decimal",
+        "value": "2"
+       }
+      ]
+     },
+     "value": "a<b&c>"
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"attrs\":{\"id\":123,\"s\":\"x<&>\\\"\\n\\t\",\"d\":\"1.5::N\",\"b\":true,\"f\":3.14,\"n\":null,\"l\":[1,\"2::N\"]},\"value\":\"a<b&c>\"}}::JS"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"attrs\":{\"id\":123,\"s\":\"x<&>\\\"\\n\\t\",\"d\":\"1.5::N\",\"b\":true,\"f\":3.14,\"n\":null,\"l\":[1,\"2::N\"]},\"value\":\"a<b&c>\"}}::JS\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root id=\"123::L\" s=\"&quot;x&lt;&amp;&gt;\\&quot;\\n\\t&quot;\" d=\"1.5::N\" b=\"true::B\" f=\"3.14::R\" n=\"::NN\" l=\"[1,&quot;2::N&quot;]::JS\">\"a&lt;b&amp;c&gt;\"</root></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7482a5617474727387a269647ba173a7783c263e220a09a164c70301312e35a162c3a166cb40091eb851eb851fa16ec0a16c9201d40132a576616c7565a6613c6226633e"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "ok": "root={'attrs': {'id': 123, 's': 'x<&>\"\\n\\t', 'd': Decimal('1.5'), 'b': True, 'f': 3.14, 'n': None, 'l': [1, Decimal('2')]}, 'value': 'a<b&c>'}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"attrs\":{\"id\":123,\"s\":\"x<&>\\\"\\n\\t\",\"d\":\"1.5::N\",\"b\":true,\"f\":3.14,\"n\":null,\"l\":[1,\"2::N\"]},\"value\":\"a<b&c>\"}}::JS"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "id": 123,
+       "s": "x<&>\"\n\t",
+       "d": "1.5::N",
+       "b": true,
+       "f": 3.14,
+       "n": null,
+       "l": [
+        1,
+        "2::N"
+       ]
+      },
+      "value": "a<b&c>"
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "id": 123,
+       "s": "x<&>\"\n\t",
+       "d": {
+        "_type": "Decimal",
+        "value": "1.5"
+       },
+       "b": true,
+       "f": 3.14,
+       "n": null,
+       "l": [
+        1,
+        {
+         "_type": "Decimal",
+         "value": "2"
+        }
+       ]
+      },
+      "value": "a<b&c>"
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "id": 123,
+       "s": "x<&>\"\n\t",
+       "d": {
+        "_type": "Decimal",
+        "value": "1.5"
+       },
+       "b": true,
+       "f": 3.14,
+       "n": null,
+       "l": [
+        1,
+        {
+         "_type": "Decimal",
+         "value": "2"
+        }
+       ]
+      },
+      "value": "a<b&c>"
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "id": 123,
+       "s": "x<&>\"\n\t",
+       "d": {
+        "_type": "Decimal",
+        "value": "1.5"
+       },
+       "b": true,
+       "f": 3.14,
+       "n": null,
+       "l": [
+        1,
+        {
+         "_type": "Decimal",
+         "value": "2"
+        }
+       ]
+      },
+      "value": "a<b&c>"
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "id": 123,
+       "s": "x<&>\"\n\t",
+       "d": {
+        "_type": "Decimal",
+        "value": "1.5"
+       },
+       "b": true,
+       "f": 3.14,
+       "n": null,
+       "l": [
+        1,
+        {
+         "_type": "Decimal",
+         "value": "2"
+        }
+       ]
+      },
+      "value": "a<b&c>"
+     }
+    }
+   },
+   "decoded_qs": {
+    "error": [
+     "ValueError",
+     "QS format error: mixed items with and without '='"
+    ]
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "value": [
+      {
+       "item": {
+        "value": "a"
+       }
+      },
+      {
+       "item": {
+        "attrs": {},
+        "value": {
+         "_type": "Decimal",
+         "value": "2"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"value\":[{\"item\":{\"value\":\"a\"}},{\"item\":{\"attrs\":{},\"value\":\"2::N\"}}]}}::JS"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"value\":[{\"item\":{\"value\":\"a\"}},{\"item\":{\"attrs\":{},\"value\":\"2::N\"}}]}}::JS\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root><item>\"a\"</item><item>2::N</item></root></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7481a576616c75659281a46974656d81a576616c7565a16181a46974656d82a5617474727380a576616c7565d40132"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "ok": "root={'value': [{'item': {'value': 'a'}}, {'item': {'attrs': {}, 'value': Decimal('2')}}]}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"value\":[{\"item\":{\"value\":\"a\"}},{\"item\":{\"attrs\":{},\"value\":\"2::N\"}}]}}::JS"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": "a"
+        }
+       },
+       {
+        "item": {
+         "attrs": {},
+         "value": "2::N"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": "a"
+        }
+       },
+       {
+        "item": {
+         "attrs": {},
+         "value": {
+          "_type": "Decimal",
+          "value": "2"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": "a"
+        }
+       },
+       {
+        "item": {
+         "attrs": {},
+         "value": {
+          "_type": "Decimal",
+          "value": "2"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {},
+      "value": [
+       {
+        "item": {
+         "attrs": {},
+         "value": "a"
+        }
+       },
+       {
+        "item": {
+         "attrs": {},
+         "value": {
+          "_type": "Decimal",
+          "value": "2"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": "a"
+        }
+       },
+       {
+        "item": {
+         "attrs": {},
+         "value": {
+          "_type": "Decimal",
+          "value": "2"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "root": "{'value': [{'item': {'value': 'a'}}, {'item': {'attrs': {}, 'value': Decimal('2')}}]}"
+    }
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "value": []
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"value\":[]}}"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"value\":[]}}\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root /></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7481a576616c756590"
+   },
+   "raw_json": {
+    "ok": "{\"root\":{\"value\":[]}}"
+   },
+   "raw_msgpack": {
+    "hex": "81a4726f6f7481a576616c756590"
+   },
+   "qs": {
+    "ok": "root={'value': []}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"value\":[]}}"
+   },
+   "json_dumps": {
+    "hex": "7b22726f6f74223a7b2276616c7565223a5b5d7d7d"
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "value": []
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "value": []
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "value": []
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {},
+      "value": null
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "value": []
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "root": "{'value': []}"
+    }
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "value": [
+      {
+       "item": {
+        "value": 1
+       }
+      },
+      5
+     ]
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"value\":[{\"item\":{\"value\":1}},5]}}"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"value\":[{\"item\":{\"value\":1}},5]}}\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root>[{\"item\":{\"value\":1}},5]<item>1</item></root></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7481a576616c75659281a46974656d81a576616c75650105"
+   },
+   "raw_json": {
+    "ok": "{\"root\":{\"value\":[{\"item\":{\"value\":1}},5]}}"
+   },
+   "raw_msgpack": {
+    "hex": "81a4726f6f7481a576616c75659281a46974656d81a576616c75650105"
+   },
+   "qs": {
+    "ok": "root={'value': [{'item': {'value': 1}}, 5]}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"value\":[{\"item\":{\"value\":1}},5]}}"
+   },
+   "json_dumps": {
+    "hex": "7b22726f6f74223a7b2276616c7565223a5b7b226974656d223a7b2276616c7565223a317d7d2c355d7d7d"
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": 1
+        }
+       },
+       5
+      ]
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": 1
+        }
+       },
+       5
+      ]
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": 1
+        }
+       },
+       5
+      ]
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {},
+      "value": {
+       "item": {
+        "attrs": {},
+        "value": 1
+       }
+      }
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "value": [
+       {
+        "item": {
+         "value": 1
+        }
+       },
+       5
+      ]
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "root": "{'value': [{'item': {'value': 1}}, 5]}"
+    }
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "value": null
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"value\":null}}"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"value\":null}}\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root>null</root></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7481a576616c7565c0"
+   },
+   "raw_json": {
+    "ok": "{\"root\":{\"value\":null}}"
+   },
+   "raw_msgpack": {
+    "hex": "81a4726f6f7481a576616c7565c0"
+   },
+   "qs": {
+    "ok": "root={'value': None}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"value\":null}}"
+   },
+   "json_dumps": {
+    "hex": "7b22726f6f74223a7b2276616c7565223a6e756c6c7d7d"
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "value": null
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "value": null
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "value": null
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {},
+      "value": null
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "value": null
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "root": "{'value': None}"
+    }
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "value": {
+      "child": {
+       "value": "x"
+      }
+     }
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"value\":{\"child\":{\"value\":\"x\"}}}}"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"value\":{\"child\":{\"value\":\"x\"}}}}\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root>{\"child\":{\"value\":\"x\"}}</root></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7481a576616c756581a56368696c6481a576616c7565a178"
+   },
+   "raw_json": {
+    "ok": "{\"root\":{\"value\":{\"child\":{\"value\":\"x\"}}}}"
+   },
+   "raw_msgpack": {
+    "hex": "81a4726f6f7481a576616c756581a56368696c6481a576616c7565a178"
+   },
+   "qs": {
+    "ok": "root={'value': {'child': {'value': 'x'}}}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"value\":{\"child\":{\"value\":\"x\"}}}}"
+   },
+   "json_dumps": {
+    "hex": "7b22726f6f74223a7b2276616c7565223a7b226368696c64223a7b2276616c7565223a2278227d7d7d7d"
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "value": {
+       "child": {
+        "value": "x"
+       }
+      }
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "value": {
+       "child": {
+        "value": "x"
+       }
+      }
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "value": {
+       "child": {
+        "value": "x"
+       }
+      }
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {},
+      "value": {
+       "child": {
+        "value": "x"
+       }
+      }
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "value": {
+       "child": {
+        "value": "x"
+       }
+      }
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "root": "{'value': {'child': {'value': 'x'}}}"
+    }
+   }
+  },
+  {
+   "value": {
+    "root": {
+     "attrs": {
+      "a": "1"
+     },
+     "value": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "json_none": {
+    "ok": "{\"root\":{\"attrs\":{\"a\":\"1\"},\"value\":[1,2,3]}}"
+   },
+   "json": {
+    "ok": "\"{\"root\":{\"attrs\":{\"a\":\"1\"},\"value\":[1,2,3]}}\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root a=\"&quot;1&quot;\">[1,2,3]</root></tytx_root>"
+   },
+   "msgpack": {
+    "hex": "81a4726f6f7482a5617474727381a161a131a576616c756593010203"
+   },
+   "raw_json": {
+    "ok": "{\"root\":{\"attrs\":{\"a\":\"1\"},\"value\":[1,2,3]}}"
+   },
+   "raw_msgpack": {
+    "hex": "81a4726f6f7482a5617474727381a161a131a576616c756593010203"
+   },
+   "qs": {
+    "ok": "root={'attrs': {'a': '1'}, 'value': [1, 2, 3]}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"root\":{\"attrs\":{\"a\":\"1\"},\"value\":[1,2,3]}}"
+   },
+   "json_dumps": {
+    "hex": "7b22726f6f74223a7b226174747273223a7b2261223a2231227d2c2276616c7565223a5b312c322c335d7d7d"
+   },
+   "iter": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "a": "1"
+      },
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "a": "1"
+      },
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "a": "1"
+      },
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "a": "1"
+      },
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "root": {
+      "attrs": {
+       "a": "1"
+      },
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "root": "{'attrs': {'a': '1'}, 'value': [1, 2, 3]}"
+    }
+   }
+  },
+  {
+   "value": {
+    "alfa": 33,
+    "date": {
+     "_type": "date",
+     "value": "2025-12-14"
+    },
+    "s": "txt",
+    "f": 1.5,
+    "b": true,
+    "n": null,
+    "d": {
+     "_type": "Decimal",
+     "value": "1.50"
+    },
+    "nested": {
+     "k": 1
+    }
+   },
+   "json_none": {
+    "ok": "{\"alfa\":33,\"date\":\"2025-12-14::D\",\"s\":\"txt\",\"f\":1.5,\"b\":true,\"n\":null,\"d\":\"1.50::N\",\"nested\":{\"k\":1}}::JS"
+   },
+   "json": {
+    "ok": "\"{\"alfa\":33,\"date\":\"2025-12-14::D\",\"s\":\"txt\",\"f\":1.5,\"b\":true,\"n\":null,\"d\":\"1.50::N\",\"nested\":{\"k\":1}}::JS\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>{\"alfa\":33,\"date\":\"2025-12-14::D\",\"s\":\"txt\",\"f\":1.5,\"b\":true,\"n\":null,\"d\":\"1.50::N\",\"nested\":{\"k\":1}}::JS</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "88a4616c666121a464617465c70a02323032352d31322d3134a173a3747874a166cb3ff8000000000000a162c3a16ec0a164d601312e3530a66e657374656481a16b01"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'datetime.date' object"
+    ]
+   },
+   "qs": {
+    "ok": "alfa=33::L&date=2025-12-14::D&s=txt&f=1.5::R&b=true::B&n=::NN&d=1.50::N&nested={'k': 1}::QS"
+   },
+   "force_suffix": {
+    "ok": "{\"alfa\":33,\"date\":\"2025-12-14::D\",\"s\":\"txt\",\"f\":1.5,\"b\":true,\"n\":null,\"d\":\"1.50::N\",\"nested\":{\"k\":1}}::JS"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": {
+     "alfa": 33,
+     "date": "2025-12-14::D",
+     "s": "txt",
+     "f": 1.5,
+     "b": true,
+     "n": null,
+     "d": "1.50::N",
+     "nested": {
+      "k": 1
+     }
+    }
+   },
+   "decoded_json_none": {
+    "ok": {
+     "alfa": 33,
+     "date": {
+      "_type": "date",
+      "value": "2025-12-14"
+     },
+     "s": "txt",
+     "f": 1.5,
+     "b": true,
+     "n": null,
+     "d": {
+      "_type": "Decimal",
+      "value": "1.50"
+     },
+     "nested": {
+      "k": 1
+     }
+    }
+   },
+   "decoded_json": {
+    "ok": {
+     "alfa": 33,
+     "date": {
+      "_type": "date",
+      "value": "2025-12-14"
+     },
+     "s": "txt",
+     "f": 1.5,
+     "b": true,
+     "n": null,
+     "d": {
+      "_type": "Decimal",
+      "value": "1.50"
+     },
+     "nested": {
+      "k": 1
+     }
+    }
+   },
+   "decoded_xml": {
+    "ok": {
+     "alfa": 33,
+     "date": {
+      "_type": "date",
+      "value": "2025-12-14"
+     },
+     "s": "txt",
+     "f": 1.5,
+     "b": true,
+     "n": null,
+     "d": {
+      "_type": "Decimal",
+      "value": "1.50"
+     },
+     "nested": {
+      "k": 1
+     }
+    }
+   },
+   "decoded_msgpack": {
+    "ok": {
+     "alfa": 33,
+     "date": {
+      "_type": "date",
+      "value": "2025-12-14"
+     },
+     "s": "txt",
+     "f": 1.5,
+     "b": true,
+     "n": null,
+     "d": {
+      "_type": "Decimal",
+      "value": "1.50"
+     },
+     "nested": {
+      "k": 1
+     }
+    }
+   },
+   "decoded_qs": {
+    "ok": {
+     "alfa": 33,
+     "date": {
+      "_type": "date",
+      "value": "2025-12-14"
+     },
+     "s": "txt",
+     "f": 1.5,
+     "b": true,
+     "n": null,
+     "d": {
+      "_type": "Decimal",
+      "value": "1.50"
+     },
+     "nested": "{'k': 1}"
+    }
+   }
+  },
+  {
+   "value": [
+    "alfa",
+    "beta",
+    "gamma"
+   ],
+   "json_none": {
+    "ok": "[\"alfa\",\"beta\",\"gamma\"]"
+   },
+   "json": {
+    "ok": "\"[\"alfa\",\"beta\",\"gamma\"]\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>[\"alfa\",\"beta\",\"gamma\"]</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "93a4616c6661a462657461a567616d6d61"
+   },
+   "raw_json": {
+    "ok": "[\"alfa\",\"beta\",\"gamma\"]"
+   },
+   "raw_msgpack": {
+    "hex": "93a4616c6661a462657461a567616d6d61"
+   },
+   "qs": {
+    "ok": "alfa&beta&gamma::QS"
+   },
+   "force_suffix": {
+    "ok": "[\"alfa\",\"beta\",\"gamma\"]"
+   },
+   "json_dumps": {
+    "hex": "5b22616c6661222c2262657461222c2267616d6d61225d"
+   },
+   "iter": {
+    "ok": [
+     "alfa",
+     "beta",
+     "gamma"
+    ]
+   },
+   "decoded_json_none": {
+    "ok": [
+     "alfa",
+     "beta",
+     "gamma"
+    ]
+   },
+   "decoded_json": {
+    "ok": [
+     "alfa",
+     "beta",
+     "gamma"
+    ]
+   },
+   "decoded_xml": {
+    "ok": [
+     "alfa",
+     "beta",
+     "gamma"
+    ]
+   },
+   "decoded_msgpack": {
+    "ok": [
+     "alfa",
+     "beta",
+     "gamma"
+    ]
+   },
+   "decoded_qs": {
+    "ok": [
+     "alfa",
+     "beta",
+     "gamma"
+    ]
+   }
+  },
+  {
+   "value": [
+    1,
+    2.5,
+    null,
+    true,
+    "x",
+    {
+     "_type": "Decimal",
+     "value": "3"
+    }
+   ],
+   "json_none": {
+    "ok": "[1,2.5,null,true,\"x\",\"3::N\"]::JS"
+   },
+   "json": {
+    "ok": "\"[1,2.5,null,true,\"x\",\"3::N\"]::JS\""
+   },
+   "xml": {
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>[1,2.5,null,true,\"x\",\"3::N\"]::JS</tytx_root>"
+   },
+   "msgpack": {
+    "hex": "9601cb4004000000000000c0c3a178d40133"
+   },
+   "raw_json": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "raw_msgpack": {
+    "error": [
+     "TypeError",
+     "can not serialize 'decimal.Decimal' object"
+    ]
+   },
+   "qs": {
+    "ok": "1&2.5&None&True&x&3::QS"
+   },
+   "force_suffix": {
+    "ok": "[1,2.5,null,true,\"x\",\"3::N\"]::JS"
+   },
+   "json_dumps": {
+    "error": [
+     "TypeError",
+     "Type is not JSON serializable: decimal.Decimal"
+    ]
+   },
+   "iter": {
+    "ok": [
+     1,
+     2.5,
+     null,
+     true,
+     "x",
+     "3::N"
+    ]
+   },
+   "decoded_json_none": {
+    "ok": [
+     1,
+     2.5,
+     null,
+     true,
+     "x",
+     {
+      "_type": "Decimal",
+      "value": "3"
+     }
+    ]
+   },
+   "decoded_json": {
+    "ok": [
+     1,
+     2.5,
+     null,
+     true,
+     "x",
+     {
+      "_type": "Decimal",
+      "value": "3"
+     }
+    ]
+   },
+   "decoded_xml": {
+    "ok": [
+     1,
+     2.5,
+     null,
+     true,
+     "x",
+     {
+      "_type": "Decimal",
+      "value": "3"
+     }
+    ]
+   },
+   "decoded_msgpack": {
+    "ok": [
+     1,
+     2.5,
+     null,
+     true,
+     "x",
+     {
+      "_type": "Decimal",
+      "value": "3"
+     }
+    ]
+   },
+   "decoded_qs": {
+    "ok": [
+     1,
+     2.5,
+     "None",
+     "True",
+     "x",
+     3
+    ]
+   }
+  }
+ ]
+}

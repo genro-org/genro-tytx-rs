@@ -1,0 +1,24 @@
+[package]
+name = "genro-tytx"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "TYTX typed text protocol: typed values over JSON, XML, MessagePack and query strings"
+repository = "https://github.com/genro-org/genro-tytx-rs"
+readme = "README.md"
+keywords = ["genro", "tytx", "json", "msgpack", "serialization"]
+categories = ["encoding", "parser-implementations"]
+exclude = [".github/"]
+
+[lib]
+name = "genro_tytx"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = "2"
+rust_decimal = "1"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+base64 = "0.22"
+rmp = "0.8"
+rmpv = "1"
+roxmltree = "0.21"
