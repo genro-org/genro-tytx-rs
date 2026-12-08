@@ -572,6 +572,50 @@ fn identity_survives_dict_and_list() {
 }
 
 #[test]
+fn xml_payload_is_text() {
+    let registry = both_registered();
+    let xml = Some(Transport::Xml);
+    let text = "<b>abc</b> <svg><path/></svg> a < b A & B &amp; &#65; ]]>\r\n";
+    for value in [
+        branch(&[("text", text)]),
+        source_branch(&[("title", text)]),
+        s(text),
+        dict(&[(
+            "rows",
+            list(&[list(&[s(text), dict(&[("title", s(text))])])]),
+        )]),
+    ] {
+        let wire = encode(&registry, &value, xml);
+        let Encoded::Str(document) = &wire else {
+            panic!("XML must be text");
+        };
+        let root = genro_tytx::xml::fromstring(document).unwrap();
+        assert_eq!(root.tag, "tytx_root");
+        assert!(root.children.is_empty());
+        assert_eq!(root.text, Some(encode(&registry, &value, None).cast_str()));
+        assert!(same(&decode(&registry, &wire, xml), &value));
+    }
+}
+
+#[test]
+fn explicit_xml_element_keeps_children_and_attributes() {
+    let registry = Registry::default();
+    let xml = Some(Transport::Xml);
+    let text = s(r#"<b title="A &amp; B">abc</b>"#);
+    let child = dict(&[(
+        "item",
+        dict(&[("attrs", dict(&[("title", text.clone())])), ("value", text)]),
+    )]);
+    let value = dict(&[(
+        "order",
+        dict(&[("value", list(std::slice::from_ref(&child)))]),
+    )]);
+    let wire = encode(&registry, &value, xml);
+    let expected = dict(&[("order", dict(&[("attrs", dict(&[])), ("value", child)]))]);
+    assert_eq!(decode(&registry, &wire, xml), expected);
+}
+
+#[test]
 fn identity_survives_xml() {
     let registry = both_registered();
     let value = dict(&[(

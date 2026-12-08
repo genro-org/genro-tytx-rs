@@ -111,12 +111,7 @@ fn decode_item(registry: &Registry, s: &Value) -> Result<Value> {
 
 /// Decode a TYTX XML string to values (internal).
 fn from_xml(registry: &Registry, data: &str) -> Result<Value> {
-    let result = crate::xml::from_xml(registry, data)?;
-    // If result is a string with TYTX suffix, hydrate it via JSON decoder
-    if let Value::Str(s) = result {
-        return from_tytx(registry, Some(&Encoded::Str(s)), None);
-    }
-    Ok(result)
+    crate::xml::from_xml(registry, data)
 }
 
 /// Decode TYTX MessagePack bytes to values (internal).

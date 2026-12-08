@@ -165,6 +165,17 @@ fn first_item(item: &Value) -> (&str, &IndexMap<String, Value>) {
     (tag, data)
 }
 
+/// Protect literal type markers before the XML serializer escapes the text.
+fn xml_text(registry: &Registry, value: &Value, attribute: bool) -> Result<String> {
+    if let Value::Str(text) = value {
+        if text.contains("::") {
+            return Ok(format!("{text}::T"));
+        }
+    }
+    let force_suffix = attribute || matches!(value, Value::Null);
+    Ok(to_tytx(registry, value, None, false, false, force_suffix)?.cast_str())
+}
+
 /// Serialize a dict with 'value' key (and optional 'attrs') to XML element.
 ///
 /// Args:
@@ -195,10 +206,9 @@ fn serialize_element(
 
     // Set attributes
     for (attr_name, attr_value) in attrs {
-        element.attrib.insert(
-            attr_name.clone(),
-            to_tytx(registry, attr_value, None, false, false, true)?.cast_str(),
-        );
+        element
+            .attrib
+            .insert(attr_name.clone(), xml_text(registry, attr_value, true)?);
     }
 
     // Set value
@@ -210,13 +220,12 @@ fn serialize_element(
                 let child_element = serialize_element(registry, item_tag, item_data)?;
                 element.children.push(child_element);
             } else {
-                element.text =
-                    Some(to_tytx(registry, value, None, false, false, false)?.cast_str());
+                element.text = Some(xml_text(registry, value, false)?);
                 break;
             }
         }
-    } else {
-        element.text = Some(to_tytx(registry, value, None, false, false, false)?.cast_str());
+    } else if !matches!(value, Value::Str(text) if text.is_empty()) {
+        element.text = Some(xml_text(registry, value, false)?);
     }
 
     Ok(element)
@@ -235,10 +244,11 @@ pub fn to_xml(registry: &Registry, value: &Value) -> Result<String> {
         // Valid XML format: {tag: {"value": ...}}
         let (root_tag, root_data) = first_item(value);
         let element = serialize_element(registry, root_tag, root_data)?;
-        Ok(tostring(&element))
+        Ok(tostring(&element).replace('\r', "&#13;"))
     } else {
-        // Not valid XML format: serialize as JSON
-        Ok(to_tytx(registry, value, None, false, false, false)?.cast_str())
+        // The entire typed payload is XML text. Preserve CR across XML line normalization.
+        let payload = xml_text(registry, value, false)?;
+        Ok(escape_cdata(&payload).replace('\r', "&#13;"))
     }
 }
 
@@ -289,8 +299,8 @@ pub fn from_xmlnode(registry: &Registry, element: &Element) -> Result<Value> {
     }
 
     // Leaf node
-    let text = element.text.as_deref().map(Encoded::from);
-    Ok(node(attrs, from_tytx(registry, text.as_ref(), None)?))
+    let text = Encoded::from(element.text.as_deref().unwrap_or_default());
+    Ok(node(attrs, from_tytx(registry, Some(&text), None)?))
 }
 
 /// Decode a TYTX XML string to a value.
