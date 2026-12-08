@@ -1,5 +1,5 @@
 // Copyright 2025 Softwell S.r.l. - Licensed under Apache License 2.0
-//! Parity with Python genro-tytx 0.16.4, byte for byte.
+//! Parity with Python genro-tytx 0.16.5.
 //!
 //! tests/data/python_oracle.json holds the Python output for each case:
 //! every transport, raw, qs, force_suffix, json_dumps, to_tytx_iter, the
@@ -75,7 +75,7 @@ const KNOWN_DIFFERENCES: &[(&str, &str, &str)] = &[
 fn rust_output_equals_python_output() {
     let text = include_str!("data/python_oracle.json");
     let oracle: serde_json::Value = serde_json::from_str(text).unwrap();
-    assert_eq!(oracle["python_version"], "0.16.4");
+    assert_eq!(oracle["python_version"], "0.16.5");
     let registry = Registry::default();
     let r = &registry;
     let mut failures = Vec::new();

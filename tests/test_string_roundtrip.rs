@@ -1,8 +1,8 @@
 // Copyright 2025 Softwell S.r.l. - Licensed under Apache License 2.0
-//! Contract tests for top-level strings on the JSON transport (Python issue #43).
+//! Contract tests for top-level strings on JSON and XML (Python issues #43 and #73).
 //!
 //! Translation of tests/test_string_roundtrip.py. A top-level string is
-//! JSON-quoted before the transport wrapping, so a string and the value it
+//! JSON-quoted or protected by the XML text suffix, so a string and the value it
 //! spells never encode to the same text. The Python class that drives the
 //! JavaScript client through node is not translated.
 
@@ -27,7 +27,45 @@ const STRINGS: &[&str] = &[
     "àè",
 ];
 
-const TRANSPORTS: [Option<Transport>; 2] = [None, Some(Transport::Json)];
+const TRANSPORTS: [Option<Transport>; 3] = [None, Some(Transport::Json), Some(Transport::Xml)];
+
+#[test]
+fn xml_scalar_contract() {
+    let registry = Registry::default();
+    let xml = Some(Transport::Xml);
+    let read = |x: &str| from_tytx(&registry, Some(&x.into()), xml).unwrap();
+    let write = |v: &Value| {
+        to_tytx(&registry, v, xml, false, false, false)
+            .unwrap()
+            .cast_str()
+    };
+    let item = |v: Value| {
+        dict(&[(
+            "item",
+            dict(&[("attrs", dict(&[("a", v.clone())])), ("value", v)]),
+        )])
+    };
+    for (text, value) in [
+        ("::NN", Value::Null),
+        ("::NN::T", s("::NN")),
+        ("::NN::T::T", s("::NN::T")),
+    ] {
+        let root = format!("<tytx_root>{text}</tytx_root>");
+        assert_eq!(read(&root), value);
+        assert!(write(&value).contains(&root));
+        let leaf = format!(r#"<item a="{text}">{text}</item>"#);
+        assert_eq!(read(&leaf), item(value.clone()));
+        assert!(write(&item(value)).contains(&leaf));
+    }
+    let literal = s("a & <b>\r\n::NN");
+    for value in [literal.clone(), item(literal)] {
+        assert_eq!(read(&write(&value)), value);
+    }
+    assert_eq!(read("<tytx_root>42::T</tytx_root>"), s("42"));
+    assert_eq!(read("<tytx_root>null::T</tytx_root>"), s("null"));
+    assert_eq!(read("<item a=\"\"/>"), item(s("")));
+    assert!(write(&dict(&[("item", dict(&[("value", s(""))]))])).contains("<item />"));
+}
 
 fn roundtrip(registry: &Registry, value: &Value, transport: Option<Transport>) -> Value {
     let encoded = to_tytx(registry, value, transport, false, false, false).unwrap();

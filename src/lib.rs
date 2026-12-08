@@ -1,7 +1,7 @@
 // Copyright 2025 Softwell S.r.l. - Licensed under Apache License 2.0
 //! TYTX Base - Typed Text Protocol for Scalar Types
 //!
-//! This crate translates the Python package genro-tytx 0.16.4 to Rust.
+//! This crate translates the Python package genro-tytx 0.16.5 to Rust.
 //!
 //! Minimal implementation supporting:
 //! - Scalar types: Decimal, date, datetime, time, bool, int, bytes

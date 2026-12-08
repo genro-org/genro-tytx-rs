@@ -2,7 +2,7 @@
 
 TYTX is a typed text protocol. It carries typed values (Decimal, date, datetime, time, bytes) over JSON, XML, MessagePack and query strings. A suffix marks the type of each value: `"100.50::N"` is a Decimal, `"2025-01-15::D"` is a date.
 
-This crate translates the Python package genro-tytx 0.16.4 (commit db3ff4e) to Rust. Each Rust module translates one Python module. Each function keeps the name, the steps and the error messages of the Python function. The wire output is identical to the Python output, byte for byte.
+This crate implements the genro-tytx 0.16.5 protocol in Rust. The [shared XML specification](https://github.com/genro-org/genro-tytx/blob/main/spec/TYTX-SPEC.md#4-xml-format) defines how explicit elements and escaped typed payloads travel inside `tytx_root`. Empty elements decode to empty text, `::NN` represents null and `::NN::T` preserves the literal string `::NN`.
 
 ```rust
 use genro_tytx::{from_tytx, to_tytx, Encoded, Registry, Value};
@@ -92,7 +92,7 @@ cargo test
 cargo publish --dry-run
 ```
 
-`tests/python_oracle.rs` compares the Rust output with the Python output for every transport, raw mode, query string mode and error case. `tests/data/generate_python_oracle.py` writes the Python output to `tests/data/python_oracle.json`. To write it again, run this command from this directory:
+`tests/python_oracle.rs` compares the Rust output with the Python output for every transport, raw mode, query string mode and error case. `tests/data/generate_python_oracle.py` writes the Python output to `tests/data/python_oracle.json`. Use the Python sources with the XML corrections for #73 to regenerate it:
 
 ```sh
 PYTHONPATH=../genro-tytx/src python3 tests/data/generate_python_oracle.py

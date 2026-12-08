@@ -1,5 +1,5 @@
 {
- "python_version": "0.16.4",
+ "python_version": "0.16.5",
  "cases": [
   {
    "value": 1,
@@ -298,7 +298,7 @@
     "ok": "\"null\""
    },
    "xml": {
-    "ok": "<?xml version=\"1.0\" ?><tytx_root>null</tytx_root>"
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>::NN</tytx_root>"
    },
    "msgpack": {
     "hex": "c0"
@@ -1003,7 +1003,7 @@
     "ok": "42"
    },
    "decoded_xml": {
-    "ok": 42
+    "ok": "42"
    },
    "decoded_msgpack": {
     "ok": "42"
@@ -1018,7 +1018,7 @@
     "ok": "\"\"x::N\"\""
    },
    "xml": {
-    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"x::N\"</tytx_root>"
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>x::N::T</tytx_root>"
    },
    "msgpack": {
     "hex": "a4783a3a4e"
@@ -1057,10 +1057,7 @@
     ]
    },
    "decoded_xml": {
-    "error": [
-     "InvalidOperation",
-     "[<class 'decimal.ConversionSyntax'>]"
-    ]
+    "ok": "x::N"
    },
    "decoded_msgpack": {
     "ok": "x::N"
@@ -1075,7 +1072,7 @@
     "ok": "\"\"a::b\"\""
    },
    "xml": {
-    "ok": "<?xml version=\"1.0\" ?><tytx_root>\"a::b\"</tytx_root>"
+    "ok": "<?xml version=\"1.0\" ?><tytx_root>a::b::T</tytx_root>"
    },
    "msgpack": {
     "hex": "a4613a3a62"
@@ -1156,7 +1153,7 @@
     "ok": "\"q\""
    },
    "decoded_xml": {
-    "ok": "q"
+    "ok": "\"q\""
    },
    "decoded_msgpack": {
     "ok": "\"q\""
@@ -3435,7 +3432,7 @@
     "ok": {
      "root": {
       "attrs": {},
-      "value": null
+      "value": ""
      }
     }
    },
@@ -3580,7 +3577,7 @@
     "ok": "\"{\"root\":{\"value\":null}}\""
    },
    "xml": {
-    "ok": "<?xml version=\"1.0\" ?><tytx_root><root>null</root></tytx_root>"
+    "ok": "<?xml version=\"1.0\" ?><tytx_root><root>::NN</root></tytx_root>"
    },
    "msgpack": {
     "hex": "81a4726f6f7481a576616c7565c0"
