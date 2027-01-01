@@ -18,6 +18,7 @@ use crate::pystd::{
     bytes_repr, date_isoformat, datetime_isoformat, decimal_str, float_repr, str_repr,
     time_isoformat,
 };
+use crate::timedelta::TimeDelta;
 
 /// Rust stand-in for a Python type object, as a key of the registry.
 ///
@@ -44,6 +45,8 @@ pub enum TypeKey {
     DateTime,
     /// Python `datetime.time`.
     Time,
+    /// Python `genro_tytx.TimeDelta`.
+    TimeDelta,
     /// Python `bytes`.
     Bytes,
     /// Python `list`.
@@ -75,6 +78,7 @@ impl TypeKey {
             TypeKey::Date => "date",
             TypeKey::DateTime => "datetime",
             TypeKey::Time => "time",
+            TypeKey::TimeDelta => "TimeDelta",
             TypeKey::Bytes => "bytes",
             TypeKey::List => "list",
             TypeKey::Dict => "dict",
@@ -120,6 +124,8 @@ pub enum Value {
     NaiveDateTime(NaiveDateTime),
     /// Python `datetime.time` (naive).
     Time(NaiveTime),
+    /// Python `genro_tytx.TimeDelta`.
+    TimeDelta(TimeDelta),
     /// Python `bytes`.
     Bytes(Vec<u8>),
     /// Python `list`.
@@ -148,6 +154,7 @@ impl Value {
             Value::Date(_) => TypeKey::Date,
             Value::DateTime(_) | Value::NaiveDateTime(_) => TypeKey::DateTime,
             Value::Time(_) => TypeKey::Time,
+            Value::TimeDelta(_) => TypeKey::TimeDelta,
             Value::Bytes(_) => TypeKey::Bytes,
             Value::List(_) => TypeKey::List,
             Value::Dict(_) => TypeKey::Dict,
@@ -172,6 +179,10 @@ impl Value {
             ),
             Value::NaiveDateTime(dt) => format!("datetime.datetime({})", datetime_repr_args(dt)),
             Value::Time(t) => format!("datetime.time({})", time_repr_args(t)),
+            Value::TimeDelta(td) => format!(
+                "TimeDelta(months={}, days={}, microseconds={})",
+                td.months, td.days, td.microseconds
+            ),
             Value::List(items) => {
                 let parts: Vec<String> = items.iter().map(Value::repr).collect();
                 format!("[{}]", parts.join(", "))
@@ -235,6 +246,7 @@ impl fmt::Display for Value {
             ),
             Value::NaiveDateTime(dt) => f.write_str(&datetime_isoformat(dt, ' ', "auto")),
             Value::Time(t) => f.write_str(&time_isoformat(t, "auto")),
+            Value::TimeDelta(td) => write!(f, "{td}"),
             Value::Bytes(b) => f.write_str(&bytes_repr(b)),
             Value::List(_) | Value::Dict(_) => f.write_str(&self.repr()),
             Value::Custom(key, _) => write!(f, "<{} object>", key.name()),
@@ -265,6 +277,7 @@ impl PartialEq for Value {
             (Value::DateTime(a), Value::DateTime(b)) => a == b,
             (Value::NaiveDateTime(a), Value::NaiveDateTime(b)) => a == b,
             (Value::Time(a), Value::Time(b)) => a == b,
+            (Value::TimeDelta(a), Value::TimeDelta(b)) => a == b,
             (Value::List(a), Value::List(b)) => a == b,
             (Value::Dict(a), Value::Dict(b)) => a == b,
             (Value::Custom(ka, a), Value::Custom(kb, b)) => ka == kb && Arc::ptr_eq(a, b),
@@ -365,6 +378,12 @@ impl From<NaiveDateTime> for Value {
 impl From<NaiveTime> for Value {
     fn from(v: NaiveTime) -> Value {
         Value::Time(v)
+    }
+}
+
+impl From<TimeDelta> for Value {
+    fn from(v: TimeDelta) -> Value {
+        Value::TimeDelta(v)
     }
 }
 

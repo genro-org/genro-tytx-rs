@@ -4,7 +4,7 @@
 //! This crate translates the Python package genro-tytx 0.16.5 to Rust.
 //!
 //! Minimal implementation supporting:
-//! - Scalar types: Decimal, date, datetime, time, bool, int, bytes
+//! - Scalar types: Decimal, date, datetime, time, TimeDelta, bool, int, bytes
 //! - Encoders/Decoders: JSON, XML, MessagePack, query string
 //!
 //! Usage:
@@ -35,6 +35,7 @@ pub mod msgpack;
 pub mod pystd;
 pub mod qs;
 pub mod registry;
+pub mod timedelta;
 pub mod utils;
 pub mod value;
 pub mod xml;
@@ -52,6 +53,8 @@ pub use registry::{
     get_subtype_dict, register_class, register_subtype, register_type, set_subtype_dict,
     Deserializer, Registry, Serializer, TytxClass, SUFFIX_PATTERN,
 };
+// Value of the TD suffix
+pub use timedelta::TimeDelta;
 // Rust stand-ins for the Python values and exceptions.
 pub use error::{Error, Result};
 pub use value::{TypeKey, Value};
