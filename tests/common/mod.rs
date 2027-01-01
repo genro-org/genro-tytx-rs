@@ -6,6 +6,7 @@ use std::str::FromStr;
 
 use chrono::{NaiveDate, NaiveTime, TimeZone, Utc};
 use genro_tytx::pystd::{b64decode_validate, datetime_fromisoformat, decimal_new};
+use genro_tytx::timedelta::parse_timedelta;
 use genro_tytx::{Error, Value};
 use indexmap::IndexMap;
 use rust_decimal::Decimal;
@@ -82,6 +83,7 @@ pub fn build(spec: &serde_json::Value) -> Value {
                     "date" => Value::Date(NaiveDate::from_str(text).unwrap()),
                     "datetime" | "datetime_naive" => datetime_fromisoformat(text).unwrap(),
                     "time" => Value::Time(NaiveTime::from_str(text).unwrap()),
+                    "timedelta" => Value::TimeDelta(parse_timedelta(text).unwrap()),
                     "bytes" => Value::Bytes(b64decode_validate(text).unwrap()),
                     other => panic!("unknown _type {other}"),
                 };

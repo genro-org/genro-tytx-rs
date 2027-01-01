@@ -19,6 +19,7 @@ use crate::pystd::{
     datetime_isoformat, decimal_new, decimal_str, float_new, float_repr, int_new, str_repr,
     time_fromisoformat, time_isoformat,
 };
+use crate::timedelta::parse_timedelta;
 use crate::value::{TypeKey, Value};
 
 /// A type code is one or more uppercase ASCII letters ("N", "QS", "DHZ"). No
@@ -130,6 +131,13 @@ fn serialize_raw(_registry: &Registry, v: &Value) -> Result<String> {
     }
 }
 
+fn serialize_timedelta(_registry: &Registry, v: &Value) -> Result<String> {
+    match v {
+        Value::TimeDelta(td) => Ok(td.to_string()),
+        other => Err(wrong_value("serialize_timedelta", other)),
+    }
+}
+
 // =============================================================================
 // DESERIALIZERS (string -> Python type)
 // =============================================================================
@@ -178,6 +186,10 @@ fn deserialize_raw(_registry: &Registry, s: &str) -> Result<Value> {
     Ok(Value::Bytes(b64decode_validate(s)?))
 }
 
+fn deserialize_timedelta(_registry: &Registry, s: &str) -> Result<Value> {
+    Ok(Value::TimeDelta(parse_timedelta(s)?))
+}
+
 fn deserialize_qs(registry: &Registry, s: &str) -> Result<Value> {
     crate::qs::from_qs(registry, s)
 }
@@ -224,6 +236,12 @@ impl Default for Registry {
         add_type(TypeKey::Float, "R", Arc::new(serialize_float), true);
         add_type(TypeKey::NoneType, "NN", Arc::new(serialize_none), true);
         add_type(TypeKey::Bytes, "RAW", Arc::new(serialize_raw), false);
+        add_type(
+            TypeKey::TimeDelta,
+            "TD",
+            Arc::new(serialize_timedelta),
+            false,
+        );
 
         let mut suffix_to_type: IndexMap<String, (TypeKey, Deserializer)> = IndexMap::new();
         let mut add_suffix = |suffix: &str, cls: TypeKey, deserializer: Deserializer| {
@@ -241,6 +259,7 @@ impl Default for Registry {
         add_suffix("NN", TypeKey::NoneType, Arc::new(deserialize_none));
         add_suffix("QS", TypeKey::Dict, Arc::new(deserialize_qs));
         add_suffix("RAW", TypeKey::Bytes, Arc::new(deserialize_raw));
+        add_suffix("TD", TypeKey::TimeDelta, Arc::new(deserialize_timedelta));
 
         Registry {
             type_registry,

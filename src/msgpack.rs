@@ -6,7 +6,7 @@
 //! - Ext  1: Decimal  (payload: UTF-8 string, e.g. "100.50")
 //! - Ext  2: date     (payload: ISO "YYYY-MM-DD")
 //! - Ext  3: time     (payload: ISO "HH:MM:SS.ffffff")
-//! - Ext  4: registered custom type (payload: UTF-8 "SUFFIX:serialized",
+//! - Ext  4: TimeDelta and registered custom types (payload: UTF-8 "SUFFIX:serialized",
 //!   split at the first ":"; unknown suffixes on the receiving side
 //!   degrade to the string "serialized::SUFFIX", like the json path)
 //!

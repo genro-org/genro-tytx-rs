@@ -26,6 +26,7 @@ assert_eq!(from_tytx(&registry, Some(&wire), None)?, data);
 |---|---|---|
 | `__init__.py` | `lib.rs` | Re-exports the public API |
 | `registry.py` | `registry.rs` | `Registry`, built-in serializers and deserializers, `register_type`, `register_class`, `register_subtype`, `set_subtype_dict`, `get_subtype_dict`, `get_type_entry`, `SUFFIX_PATTERN` |
+| `timedelta.py` | `timedelta.rs` | `TimeDelta`, `parse_timedelta` |
 | `utils.py` | `utils.rs` | `raw_encode`, `raw_decode`, `walk`, `datetime_equivalent`, `tytx_equivalent` |
 | `encode.py` | `encode.rs` | `to_tytx`, `to_tytx_iter`, `json_dumps`, `Transport`, `Encoded` |
 | `decode.py` | `decode.rs` | `from_tytx`, `from_tytx_iter`, `json_loads`, `is_string`, `TYTX_MARKER` |
@@ -63,6 +64,7 @@ A custom type is a Rust type. `TypeKey::of::<T>()` identifies it in the registry
 
 - `Value::Int` is an i64. Python int has no size limit. A larger integer on the wire is a ValueError.
 - `Value::DateTime` holds an aware datetime in UTC. The UTC offset of a decoded datetime is not kept. Python keeps it. The TYTX wire is the same, because TYTX writes datetimes in UTC. The raw JSON path (`raw=true`, `json_dumps`) writes `+00:00` where Python writes the original offset.
+- `TimeDelta` holds i64 components. Python and JavaScript check the same range when they create a value, and Rust needs no check.
 - `Value::Time` has no UTC offset. A time text with an offset is a ValueError. Python returns an aware time.
 - `Value::Decimal` is a rust_decimal. It has no positive exponent, no NaN, no Infinity, no negative zero, and at most 28 decimal places. Python `Decimal("1E+2")` writes `1E+2`; Rust writes `100`.
 - Python finds a registered ancestor class through `__mro__` when the exact type is not registered. Rust types have no ancestors. Only the exact-type lookup is translated.
@@ -99,6 +101,8 @@ PYTHONPATH=../genro-tytx/src python3 tests/data/generate_python_oracle.py
 ```
 
 `tests/cross_language.rs` reads the cross-language dataset of the Python repository. `tests/cross_language_data/` is a copy of it. The JSON files match the 0.16.4 encoder byte for byte. The MessagePack and XML files come from an older encoder. The test checks how 0.16.4 decodes them.
+
+`tests/test_timedelta.rs` reads `tests/data/td_fixtures.json`, a copy of `test-cross-language/td_fixtures.json` of the Python repository. `examples/td_echo.rs` decodes and encodes again the documents on stdin. The Python test `tests/test_timedelta_cross.py` runs it when `TYTX_RS_ECHO` names the program.
 
 The other tests translate the Python unit tests in `tests/`.
 
